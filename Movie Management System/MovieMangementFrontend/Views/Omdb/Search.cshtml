@@ -1,0 +1,86 @@
+@using MovieMangementFrontend.DTOs.Omdb
+@{
+    ViewData["Title"] = "Import from OMDB";
+    var results = ViewBag.Results as List<OmdbSearchResultDto>;
+    var searchTitle = ViewBag.SearchTitle as string;
+}
+
+<div class="mb-5 reveal">
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:4rem;letter-spacing:.04em;line-height:1" class="text-gold-gradient mb-2">IMPORT FROM OMDB</h1>
+    <p style="color:var(--text-dim);font-size:1.1rem">Search any real movie and import it into your system with one click.</p>
+</div>
+
+<div class="glass-card mb-5 reveal">
+    <form asp-action="Search" method="post" id="omdbSearchForm">
+        <div class="d-flex gap-3">
+            <div style="flex:1">
+                <input name="title" value="@searchTitle" class="ag-input" placeholder="Search movie title (e.g. Interstellar, Joker)..." required style="height:60px;font-size:1.1rem" />
+            </div>
+            <button type="submit" class="btn-gold" style="padding:0 2rem;height:60px;display:flex;align-items:center;gap:10px" id="searchBtn">
+                <i class="bi bi-search"></i>
+                <span class="btn-text">SEARCH OMDB</span>
+                <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+            </button>
+        </div>
+    </form>
+</div>
+
+@if (results != null)
+{
+    @if (results.Any())
+    {
+        <div class="reveal">
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--text-bright)" class="mb-4">SEARCH RESULTS FOR "@searchTitle"</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:2.5rem" class="stagger">
+                @foreach (var movie in results)
+                {
+                    <div class="tilt-item">
+                        <div class="glass-card movie-card" style="padding:0;overflow:hidden;height:100%;border-color:var(--border-soft)">
+                            <div class="movie-poster-wrap" style="height:380px">
+                                @if (movie.Poster != "N/A")
+                                {
+                                    <img src="@movie.Poster" alt="@movie.Title" />
+                                }
+                                else
+                                {
+                                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-elevated);color:var(--text-dim)">
+                                        <i class="bi bi-film" style="font-size:4rem"></i>
+                                    </div>
+                                }
+                                <div style="position:absolute;top:15px;right:15px;display:flex;flex-direction:column;gap:5px;align-items:flex-end">
+                                    <span style="background:var(--accent-gold);color:var(--bg-void);padding:4px 10px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-weight:bold;font-size:.75rem">@movie.Year</span>
+                                    <span style="background:var(--bg-glass);color:var(--text-bright);padding:4px 10px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;backdrop-filter:blur(8px);border:1px solid var(--border-soft)">@movie.Type</span>
+                                </div>
+                            </div>
+                            <div class="movie-card-body" style="padding:1.5rem">
+                                <h4 class="movie-title" style="font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;margin-bottom:.8rem">@movie.Title</h4>
+                                <a asp-action="Preview" asp-route-id="@movie.imdbID" class="btn-gold-outline w-100" style="text-align:center;text-decoration:none;display:block;padding:.7rem">
+                                    PREVIEW & IMPORT
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center p-5 reveal">
+            <div style="font-size:5rem;color:var(--text-dim);margin-bottom:1.5rem"><i class="bi bi-search-heart"></i></div>
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem" class="text-gold-gradient">NO MOVIES FOUND</h2>
+            <p style="color:var(--text-dim)">We couldn't find any results on OMDB for "@searchTitle". Try a different name.</p>
+        </div>
+    }
+}
+
+@section Scripts {
+    <script>
+        document.getElementById('omdbSearchForm').addEventListener('submit', function() {
+            const btn = document.getElementById('searchBtn');
+            btn.classList.add('disabled');
+            btn.querySelector('.btn-text').textContent = 'SEARCHING...';
+            btn.querySelector('.spinner-border').classList.remove('d-none');
+        });
+    </script>
+}

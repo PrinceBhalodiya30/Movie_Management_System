@@ -1,0 +1,88 @@
+@model MovieMangementFrontend.Models.UserProfileDto
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- LEFT: Stats & Sidebar -->
+        <div class="col-lg-4">
+            <div class="glass-card p-4 text-center mb-4 reveal">
+                <div class="avatar-circle mx-auto mb-3" style="width:80px;height:80px;font-size:2.5rem">
+                    @Model.FullName[0]
+                </div>
+                <h3 class="mb-1">@Model.FullName</h3>
+                <p class="text-dim mb-3">@Model.Email</p>
+                <span class="role-badge role-badge-@Model.Role.ToLower()">@Model.Role</span>
+            </div>
+
+            <!-- LIFETIME STATS -->
+            <div class="glass-card p-4 reveal" style="border-left: 4px solid var(--accent-gold);">
+                <h6 class="font-mono text-dim mb-4" style="font-size:.7rem;letter-spacing:.2em">LIFETIME ACTIVITY</h6>
+                <div class="d-flex flex-column gap-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-ticket-perforated text-gold" style="font-size:1.5rem"></i>
+                            <span class="text-dim">Total Bookings</span>
+                        </div>
+                        <span class="h4 mb-0">@Model.TotalBookings</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-star text-ice" style="font-size:1.5rem"></i>
+                            <span class="text-dim">Reviews Left</span>
+                        </div>
+                        <span class="h4 mb-0">@Model.TotalReviews</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-currency-rupee text-lime" style="font-size:1.5rem"></i>
+                            <span class="text-dim">Total Spent</span>
+                        </div>
+                        <span class="h4 mb-0">@Model.TotalSpent.ToString("F2")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Settings Forms -->
+        <div class="col-lg-8">
+            <!-- ACCOUNT SETTINGS -->
+            <div class="glass-card p-5 mb-5 reveal">
+                <h2 class="text-gold-gradient mb-4">ACCOUNT SETTINGS</h2>
+                <form asp-action="UpdateProfile" method="post">
+                    <div class="ag-field">
+                        <label>FULL NAME</label>
+                        <input type="text" name="FullName" value="@Model.FullName" class="ag-input" required />
+                    </div>
+                    <div class="ag-field">
+                        <label>EMAIL ADDRESS</label>
+                        <input type="email" value="@Model.Email" class="ag-input" readonly style="opacity:0.6" />
+                        <small class="text-dim mt-1 d-block">Email cannot be changed contact support if needed.</small>
+                    </div>
+                    <button type="submit" class="btn-gold mt-2">
+                        <i class="bi bi-check2-circle me-2"></i>SAVE CHANGES
+                    </button>
+                </form>
+            </div>
+
+            <!-- SECURITY -->
+            <div class="glass-card p-5 reveal">
+                <h2 class="text-ember mb-4" style="font-family:'Bebas Neue',sans-serif">SECURITY</h2>
+                <form asp-action="ChangePassword" method="post">
+                    <div class="ag-field">
+                        <label>CURRENT PASSWORD</label>
+                        <input type="password" name="CurrentPassword" class="ag-input" required />
+                    </div>
+                    <div class="ag-field">
+                        <label>NEW PASSWORD</label>
+                        <input type="password" name="NewPassword" class="ag-input" required />
+                    </div>
+                    <button type="submit" class="btn-danger-ember mt-2">
+                        <i class="bi bi-shield-lock me-2"></i>UPDATE PASSWORD
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

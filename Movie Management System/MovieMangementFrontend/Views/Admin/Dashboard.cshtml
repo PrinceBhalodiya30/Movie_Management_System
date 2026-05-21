@@ -1,0 +1,191 @@
+@model MovieMangementFrontend.Models.DashboardDto
+@{
+    ViewData["Title"] = "Dashboard";
+    var maxBooked = Model.TopMovies.Any() ? Model.TopMovies.Max(m => m.TotalBooked) : 1;
+}
+
+<!-- Hero -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4 gap-3">
+    <div>
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:3.5rem;letter-spacing:.04em;line-height:1" class="text-gold-gradient">
+            COMMAND CENTER
+        </h1>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--text-dim)">
+            <i class="bi bi-calendar3 me-1"></i>@DateTime.Now.ToString("dddd, MMMM dd yyyy")
+        </p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a asp-controller="Admin" asp-action="ExportMovies" class="btn-outline-gold" style="padding:.5rem 1.2rem;text-decoration:none;font-size:.85rem;border-radius:10px">
+            <i class="bi bi-download me-1"></i>Export Movies
+        </a>
+        <a asp-controller="Admin" asp-action="ExportBookings" class="btn-outline-gold" style="padding:.5rem 1.2rem;text-decoration:none;font-size:.85rem;border-radius:10px">
+            <i class="bi bi-download me-1"></i>Export Bookings
+        </a>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4 stagger">
+    <div class="col-6 col-lg-3 reveal">
+        <div class="stat-card gold">
+            <div class="stat-icon"><i class="bi bi-film" style="color:var(--accent-gold)"></i></div>
+            <div class="stat-number text-gold" data-counter data-target="@Model.TotalMovies">@Model.TotalMovies</div>
+            <div class="stat-label">Total Movies</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3 reveal">
+        <div class="stat-card ice">
+            <div class="stat-icon"><i class="bi bi-people" style="color:var(--accent-ice)"></i></div>
+            <div class="stat-number text-ice" data-counter data-target="@Model.TotalUsers">@Model.TotalUsers</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3 reveal">
+        <div class="stat-card lime">
+            <div class="stat-icon"><i class="bi bi-ticket-perforated" style="color:var(--accent-lime)"></i></div>
+            <div class="stat-number text-lime" data-counter data-target="@Model.TotalBookings">@Model.TotalBookings</div>
+            <div class="stat-label">Total Bookings</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3 reveal">
+        <div class="stat-card ember">
+            <div class="stat-icon"><i class="bi bi-currency-rupee" style="color:var(--accent-ember)"></i></div>
+            <div class="stat-number text-ember" data-counter data-target="@((int)Model.TotalRevenue)" data-prefix="₹">₹@Model.TotalRevenue.ToString("N0")</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- REVENUE TREND CHART -->
+    <div class="col-lg-7">
+        <div class="glass-card p-4 h-100 reveal">
+            <h5 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;margin-bottom:1.5rem">
+                <i class="bi bi-graph-up-arrow me-2" style="color:var(--accent-lime)"></i>REVENUE TREND (7D)
+            </h5>
+            <div class="d-flex align-items-end justify-content-between gap-2" style="height:200px; padding-top:20px;">
+                @if (ViewBag.RevenueStats != null)
+                {
+                    var revStats = (IEnumerable<MovieMangementFrontend.Models.RevenueStatDto>)ViewBag.RevenueStats;
+                    var maxRev = revStats.Any() ? revStats.Max(s => s.Revenue) : 1;
+                    if (maxRev == 0) maxRev = 1;
+
+                    foreach (var stat in revStats)
+                    {
+                        var height = (double)stat.Revenue / (double)maxRev * 100;
+                        <div class="d-flex flex-column align-items-center flex-grow-1">
+                            <div class="revenue-bar-tip" style="font-size:0.65rem; color:var(--accent-lime); opacity:0; transition: opacity 0.3s">₹@stat.Revenue.ToString("N0")</div>
+                            <div class="revenue-bar" data-height="@height%" style="width:100%; max-width:40px; background:linear-gradient(to top, var(--accent-lime), #84cc1633); border-radius:4px 4px 0 0; cursor:pointer;" onmouseover="this.previousElementSibling.style.opacity=1" onmouseout="this.previousElementSibling.style.opacity=0"></div>
+                            <div style="font-size:0.65rem; color:var(--text-dim); margin-top:8px; font-family:'JetBrains Mono',monospace;">@stat.Date.ToString("MM/dd")</div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-center w-100" style="color:var(--text-dim)">Financial data loading...</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- STATUS DISTRIBUTION -->
+    <div class="col-lg-5">
+        <div class="glass-card p-4 h-100 reveal">
+            <h5 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;margin-bottom:1.5rem">
+                <i class="bi bi-pie-chart me-2" style="color:var(--accent-ice)"></i>STATUS DISTRIBUTION
+            </h5>
+            <div class="d-flex flex-column gap-4">
+                @foreach (var stat in Model.StatusDistribution)
+                {
+                    var total = Model.TotalBookings > 0 ? Model.TotalBookings : 1;
+                    var pct = (double)stat.Value / total * 100;
+                    var color = stat.Key switch { "Delivered" => "var(--accent-lime)", "Pending" => "var(--accent-gold)", "Cancelled" => "var(--accent-ember)", _ => "var(--accent-ice)" };
+                    <div>
+                        <div class="d-flex justify-content-between mb-1" style="font-size:0.85rem">
+                            <span style="color:var(--text-bright)">@stat.Key</span>
+                            <span style="color:var(--text-dim)">@stat.Value (@pct.ToString("F0")%)</span>
+                        </div>
+                        <div class="bar-track" style="height:8px">
+                            <div class="bar-fill" data-width="@pct.ToString("F1")%" style="background:@color !important"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP MOVIES CHART -->
+    <div class="col-lg-7">
+        <div class="glass-card p-4 h-100 reveal">
+            <h5 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;margin-bottom:1.5rem">
+                <i class="bi bi-star me-2" style="color:var(--accent-gold)"></i>TOP BOOKED MOVIES
+            </h5>
+            @if (!Model.TopMovies.Any())
+            {
+                <p style="color:var(--text-dim)">No data available.</p>
+            }
+            else
+            {
+                @foreach (var m in Model.TopMovies)
+                {
+                    var maxBookedVal = Model.TopMovies.Max(x => x.TotalBooked);
+                    var pct = maxBookedVal > 0 ? (double)m.TotalBooked / maxBookedVal * 100 : 0;
+                    <div class="bar-chart-row">
+                        <div class="bar-label">
+                            <span>@m.Title</span>
+                            <span style="font-family:'JetBrains Mono',monospace;color:var(--accent-gold)">@m.TotalBooked</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-width="@pct.ToString("F1")%"></div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<!-- RECENT BOOKINGS -->
+<div class="glass-card p-4 mt-4 reveal">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h5 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em">
+            <i class="bi bi-receipt me-2" style="color:var(--accent-ice)"></i>RECENT BOOKINGS
+        </h5>
+        <a asp-controller="Bookings" asp-action="Index" class="btn-outline-gold" style="padding:.4rem 1rem;text-decoration:none;font-size:.82rem;border-radius:10px">
+            View All <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+    @if (!Model.RecentBookings.Any())
+    {
+        <p style="color:var(--text-dim);font-size:.9rem">No recent bookings.</p>
+    }
+    else
+    {
+        <div style="overflow-x:auto">
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>CUSTOMER</th>
+                        <th>DATE</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody class="stagger">
+                    @foreach (var rb in Model.RecentBookings)
+                    {
+                        var sc = rb.Status switch { "Delivered"=>"status-delivered","Dispatched"=>"status-dispatched","Packed"=>"status-packed",_=>"status-pending" };
+                        <tr>
+                            <td><span class="booking-id-pill">#@rb.BookingId.ToString("D5")</span></td>
+                            <td style="font-weight:600">@rb.UserName</td>
+                            <td style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--text-dim)">@rb.BookingDate.ToString("MMM dd, yyyy")</td>
+                            <td style="font-family:'JetBrains Mono',monospace;color:var(--accent-gold);font-weight:700">Rs.@rb.TotalAmount.ToString("F2")</td>
+                            <td><span class="status-badge @sc">@rb.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

@@ -1,0 +1,69 @@
+@model IEnumerable<MovieMangementFrontend.Models.UserDto>
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="mb-4">
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.04em" class="text-gold-gradient">USER MANAGEMENT</h1>
+    <p style="color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:.85rem">Manage access levels and organizational roles.</p>
+</div>
+
+<div class="glass-card p-0 overflow-hidden reveal">
+    <table class="glass-table mb-0">
+        <thead>
+            <tr>
+                <th>USER</th>
+                <th>EMAIL</th>
+                <th>JOINED</th>
+                <th>ROLE</th>
+                <th style="text-align:right">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody class="stagger">
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar-circle">@u.FullName[0]</div>
+                            <span style="font-weight:600;color:var(--text-bright)">@u.FullName</span>
+                        </div>
+                    </td>
+                    <td style="color:var(--text-dim);font-size:.88rem">@u.Email</td>
+                    <td style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--text-dim)">@u.CreatedAt.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        <span class="role-badge role-badge-@u.Role.ToLower()">@u.Role</span>
+                    </td>
+                    <td style="text-align:right">
+                        <form asp-action="ChangeUserRole" method="post" class="d-inline-flex gap-2">
+                            <input type="hidden" name="userId" value="@u.UserId" />
+                            <select name="role" class="ag-input-mini" onchange="this.form.submit()">
+                                @foreach (var r in new[] { "Admin", "Manager", "Staff", "Customer" })
+                                {
+                                    <option value="@r" selected="@(u.Role == r)">@r</option>
+                                }
+                            </select>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+.ag-input-mini {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-soft);
+    color: var(--text-bright);
+    padding: .2rem .5rem;
+    border-radius: 6px;
+    font-size: .75rem;
+    outline: none;
+    transition: all .3s ease;
+}
+.ag-input-mini:focus {
+    border-color: var(--accent-gold);
+    background: var(--bg-void);
+}
+</style>

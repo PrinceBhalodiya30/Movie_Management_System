@@ -1,0 +1,37 @@
+2026-05-08 12:13:16.607 +05:30 [ERR] Failed executing DbCommand (28ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Actors] (
+    [ActorId] int NOT NULL IDENTITY,
+    [Name] nvarchar(100) NOT NULL,
+    [Bio] nvarchar(1000) NULL,
+    [ProfileImageUrl] nvarchar(500) NULL,
+    CONSTRAINT [PK__Actors__57B3EA4BB37E6DF8] PRIMARY KEY ([ActorId])
+);
+2026-05-08 12:34:30.922 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-08 12:34:30.960 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-08 12:34:30.965 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-08 12:34:30.966 +05:30 [INF] Hosting environment: Development
+2026-05-08 12:34:30.966 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-08 12:35:46.080 +05:30 [INF] HTTP GET /api/movies responded 200 in 7485.8038 ms
+2026-05-08 12:35:46.236 +05:30 [INF] HTTP GET /api/categories responded 200 in 37.7908 ms
+2026-05-08 12:35:46.508 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 2.8550 ms
+2026-05-08 12:35:46.528 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 10.7506 ms
+2026-05-08 12:36:16.726 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 30158.3267 ms
+2026-05-08 12:36:32.519 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 1252.3320 ms
+2026-05-08 12:36:32.708 +05:30 [INF] HTTP GET /api/movies responded 200 in 114.2709 ms
+2026-05-08 12:36:32.714 +05:30 [INF] HTTP GET /api/categories responded 200 in 2.3924 ms
+2026-05-08 12:36:32.907 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1993 ms
+2026-05-08 12:36:32.912 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 1.0813 ms
+2026-05-08 12:45:40.676 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-08 12:45:40.726 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-08 12:45:40.730 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-08 12:45:40.730 +05:30 [INF] Hosting environment: Development
+2026-05-08 12:45:40.731 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-08 12:46:29.928 +05:30 [INF] HTTP GET /api/movies responded 200 in 2843.9751 ms
+2026-05-08 12:46:30.089 +05:30 [INF] HTTP GET /api/categories responded 200 in 49.7358 ms
+2026-05-08 12:46:30.589 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 2.3299 ms
+2026-05-08 12:46:30.609 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 8.7723 ms
+2026-05-08 12:47:02.874 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 599.6664 ms
+2026-05-08 12:47:03.008 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 88.9090 ms
+2026-05-08 12:47:03.140 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.8054 ms
+2026-05-08 12:47:03.148 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.5967 ms
+2026-05-08 12:47:03.161 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 32540.9143 ms

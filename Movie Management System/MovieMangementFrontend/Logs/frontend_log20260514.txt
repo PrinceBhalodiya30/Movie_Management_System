@@ -1,0 +1,1096 @@
+2026-05-14 10:07:53.530 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-14 10:07:53.612 +05:30 [INF] Now listening on: http://localhost:5132
+2026-05-14 10:07:53.614 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:07:53.615 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:07:53.615 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend
+2026-05-14 10:08:41.551 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:08:41.578 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-05-14 10:08:41.662 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:08:41.728 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:08:41.786 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:08:41.793 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:08:46.157 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 4413.7971ms
+2026-05-14 10:08:46.172 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:08:46.179 +05:30 [ERR] HTTP GET / responded 500 in 4604.7195 ms
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.HomeController.Index() in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\HomeController.cs:line 23
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-14 10:08:46.231 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.HomeController.Index() in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\HomeController.cs:line 23
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-14 10:08:46.312 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 500 null text/html; charset=utf-8 4766.1941ms
+2026-05-14 10:09:20.466 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:09:20.468 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:09:20.469 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:09:20.471 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:09:20.472 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:09:24.552 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 4083.686ms
+2026-05-14 10:09:24.553 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:09:24.553 +05:30 [ERR] HTTP GET / responded 500 in 4086.0880 ms
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.HomeController.Index() in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\HomeController.cs:line 23
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-14 10:09:24.559 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.HomeController.Index() in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\HomeController.cs:line 23
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-14 10:09:24.751 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 500 null text/html; charset=utf-8 4285.3805ms
+2026-05-14 10:09:52.095 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:09:52.102 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:09:52.104 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:09:52.115 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:09:52.115 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:09:56.287 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 4183.1729ms
+2026-05-14 10:09:56.288 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:09:56.288 +05:30 [ERR] HTTP GET / responded 500 in 4186.5108 ms
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.HomeController.Index() in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\HomeController.cs:line 23
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-14 10:09:56.294 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.HomeController.Index() in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\HomeController.cs:line 23
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-14 10:09:56.315 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 500 null text/html; charset=utf-8 4220.1658ms
+2026-05-14 10:10:15.220 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:10:15.229 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:10:15.294 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:10:15.340 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:10:15.341 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:10:21.592 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 6298.0671ms
+2026-05-14 10:10:21.592 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:10:21.593 +05:30 [ERR] HTTP GET /Movies responded 500 in 6372.2068 ms
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.MoviesController.Index(String search, Nullable`1 categoryId, String sortBy, Nullable`1 minRating, Nullable`1 minPrice, Nullable`1 maxPrice, Int32 pageNumber, Int32 pageSize) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\MoviesController.cs:line 51
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-14 10:10:21.596 +05:30 [ERR] An unhandled exception has occurred while executing the request.
+System.Net.Http.HttpRequestException: No connection could be made because the target machine actively refused it. (localhost:7200)
+ ---> System.Net.Sockets.SocketException (10061): No connection could be made because the target machine actively refused it.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Sockets.Socket.<ConnectAsync>g__WaitForConnectWithCancellation|285_0(AwaitableSocketAsyncEventArgs saea, ValueTask connectTask, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.AddHttp11ConnectionAsync(QueueItem queueItem)
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.DiagnosticsHandler.SendAsyncCore(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.<SendCoreAsync>g__Core|5_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at MovieMangementFrontend.Services.MovieApiService.GetAllMoviesAsync(String queryString) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Services\MovieApiService.cs:line 14
+   at MovieMangementFrontend.Controllers.MoviesController.Index(String search, Nullable`1 categoryId, String sortBy, Nullable`1 minRating, Nullable`1 minPrice, Nullable`1 maxPrice, Int32 pageNumber, Int32 pageSize) in D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\Controllers\MoviesController.cs:line 51
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-14 10:10:21.607 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 500 null text/html; charset=utf-8 6387.5196ms
+2026-05-14 10:10:35.870 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/swagger - null null
+2026-05-14 10:10:35.876 +05:30 [INF] HTTP GET /swagger responded 404 in 5.6658 ms
+2026-05-14 10:10:35.877 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/swagger - 404 0 null 6.7936ms
+2026-05-14 10:10:35.882 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET http://localhost:5132/swagger, Response status code: 404
+2026-05-14 10:12:20.281 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:12:20.295 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:12:20.301 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:12:20.314 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:12:20.314 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:12:25.642 +05:30 [INF] Received HTTP response headers after 5325.5399ms - 200
+2026-05-14 10:12:25.643 +05:30 [INF] End processing HTTP request after 5329.1534ms - 200
+2026-05-14 10:12:25.717 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:12:25.717 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:12:25.748 +05:30 [INF] Received HTTP response headers after 30.8112ms - 200
+2026-05-14 10:12:25.748 +05:30 [INF] End processing HTTP request after 31.2553ms - 200
+2026-05-14 10:12:25.804 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:12:25.900 +05:30 [INF] Executed ViewResult - view Index executed in 99.6369ms.
+2026-05-14 10:12:25.900 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 5598.7405ms
+2026-05-14 10:12:25.900 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:12:25.901 +05:30 [INF] HTTP GET / responded 200 in 5616.0272 ms
+2026-05-14 10:12:25.902 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 5623.2216ms
+2026-05-14 10:12:26.081 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:12:26.086 +05:30 [INF] The file /js/site.js was not modified
+2026-05-14 10:12:26.086 +05:30 [INF] HTTP GET /js/site.js responded 304 in 5.1530 ms
+2026-05-14 10:12:26.087 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 304 null text/javascript 5.5442ms
+2026-05-14 10:12:53.009 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:12:53.010 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:12:53.010 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:12:53.012 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:12:53.012 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:12:53.123 +05:30 [INF] Received HTTP response headers after 110.2847ms - 200
+2026-05-14 10:12:53.123 +05:30 [INF] End processing HTTP request after 110.6235ms - 200
+2026-05-14 10:12:53.124 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:12:53.124 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:12:53.125 +05:30 [INF] Received HTTP response headers after 1.7542ms - 200
+2026-05-14 10:12:53.126 +05:30 [INF] End processing HTTP request after 1.9826ms - 200
+2026-05-14 10:12:53.148 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:12:53.202 +05:30 [INF] Executed ViewResult - view Index executed in 55.3134ms.
+2026-05-14 10:12:53.202 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 191.6134ms
+2026-05-14 10:12:53.202 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:12:53.202 +05:30 [INF] HTTP GET /Movies responded 200 in 192.4406 ms
+2026-05-14 10:12:53.202 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 193.3633ms
+2026-05-14 10:13:03.064 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Categories - null null
+2026-05-14 10:13:03.065 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 10:13:03.072 +05:30 [INF] Route matched with {action = "Index", controller = "Categories"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.CategoriesController (MovieMangementFrontend).
+2026-05-14 10:13:03.075 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:13:03.075 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:13:03.082 +05:30 [INF] Received HTTP response headers after 6.7008ms - 200
+2026-05-14 10:13:03.082 +05:30 [INF] End processing HTTP request after 7.1731ms - 200
+2026-05-14 10:13:03.085 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:13:03.101 +05:30 [INF] Executed ViewResult - view Index executed in 17.7517ms.
+2026-05-14 10:13:03.101 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend) in 28.2987ms
+2026-05-14 10:13:03.101 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 10:13:03.101 +05:30 [INF] HTTP GET /Categories responded 200 in 37.1833 ms
+2026-05-14 10:13:03.101 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Categories - 200 null text/html; charset=utf-8 37.7264ms
+2026-05-14 10:13:12.329 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Actors - null null
+2026-05-14 10:13:12.331 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend)'
+2026-05-14 10:13:12.338 +05:30 [INF] Route matched with {action = "Index", controller = "Actors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.ActorsController (MovieMangementFrontend).
+2026-05-14 10:13:12.341 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/actors
+2026-05-14 10:13:12.341 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/actors
+2026-05-14 10:13:12.383 +05:30 [INF] Received HTTP response headers after 42.2947ms - 200
+2026-05-14 10:13:12.384 +05:30 [INF] End processing HTTP request after 42.7346ms - 200
+2026-05-14 10:13:12.386 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:13:12.419 +05:30 [INF] Executed ViewResult - view Index executed in 33.0997ms.
+2026-05-14 10:13:12.419 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend) in 80.4244ms
+2026-05-14 10:13:12.419 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend)'
+2026-05-14 10:13:12.419 +05:30 [INF] HTTP GET /Actors responded 200 in 90.1429 ms
+2026-05-14 10:13:12.419 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Actors - 200 null text/html; charset=utf-8 90.5442ms
+2026-05-14 10:13:21.924 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Login - null null
+2026-05-14 10:13:21.926 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:13:21.928 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:13:21.929 +05:30 [INF] Executing ViewResult, running view Login.
+2026-05-14 10:13:21.956 +05:30 [INF] Executed ViewResult - view Login executed in 28.0236ms.
+2026-05-14 10:13:21.957 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend) in 28.7358ms
+2026-05-14 10:13:21.957 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:13:21.957 +05:30 [INF] HTTP GET /Auth/Login responded 200 in 32.3995 ms
+2026-05-14 10:13:21.957 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Login - 200 null text/html; charset=utf-8 33.1052ms
+2026-05-14 10:13:44.768 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5132/Auth/Login - application/x-www-form-urlencoded 231
+2026-05-14 10:13:44.771 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:13:44.777 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(MovieMangementFrontend.Models.LoginDto) on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:13:44.797 +05:30 [INF] Start processing HTTP request POST https://localhost:7200/api/auth/login
+2026-05-14 10:13:44.797 +05:30 [INF] Sending HTTP request POST https://localhost:7200/api/auth/login
+2026-05-14 10:13:45.050 +05:30 [INF] Received HTTP response headers after 252.7189ms - 401
+2026-05-14 10:13:45.050 +05:30 [INF] End processing HTTP request after 252.968ms - 401
+2026-05-14 10:13:45.051 +05:30 [INF] Executing ViewResult, running view Login.
+2026-05-14 10:13:45.053 +05:30 [INF] Executed ViewResult - view Login executed in 1.9172ms.
+2026-05-14 10:13:45.053 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend) in 275.2416ms
+2026-05-14 10:13:45.053 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:13:45.053 +05:30 [INF] HTTP POST /Auth/Login responded 200 in 284.6030 ms
+2026-05-14 10:13:45.053 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5132/Auth/Login - 200 null text/html; charset=utf-8 285.0064ms
+2026-05-14 10:13:55.165 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Register - null null
+2026-05-14 10:13:55.168 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:13:55.171 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:13:55.175 +05:30 [INF] Executing ViewResult, running view Register.
+2026-05-14 10:13:55.207 +05:30 [INF] Executed ViewResult - view Register executed in 33.4408ms.
+2026-05-14 10:13:55.207 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend) in 35.4296ms
+2026-05-14 10:13:55.207 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:13:55.207 +05:30 [INF] HTTP GET /Auth/Register responded 200 in 41.7617 ms
+2026-05-14 10:13:55.207 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Register - 200 null text/html; charset=utf-8 42.0621ms
+2026-05-14 10:14:29.216 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5132/Auth/Register - application/x-www-form-urlencoded 286
+2026-05-14 10:14:29.216 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:14:29.227 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Register(MovieMangementFrontend.Models.RegisterDto) on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:14:29.235 +05:30 [INF] Start processing HTTP request POST https://localhost:7200/api/auth/register
+2026-05-14 10:14:29.238 +05:30 [INF] Sending HTTP request POST https://localhost:7200/api/auth/register
+2026-05-14 10:14:29.913 +05:30 [INF] Received HTTP response headers after 674.7294ms - 200
+2026-05-14 10:14:29.913 +05:30 [INF] End processing HTTP request after 678.1936ms - 200
+2026-05-14 10:14:29.925 +05:30 [INF] Executing RedirectResult, redirecting to /Auth/Login.
+2026-05-14 10:14:29.927 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend) in 699.8114ms
+2026-05-14 10:14:29.927 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:14:29.927 +05:30 [INF] HTTP POST /Auth/Register responded 302 in 711.0367 ms
+2026-05-14 10:14:29.927 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5132/Auth/Register - 302 0 null 711.309ms
+2026-05-14 10:14:30.056 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Login - null null
+2026-05-14 10:14:30.056 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:14:30.056 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:14:30.056 +05:30 [INF] Executing ViewResult, running view Login.
+2026-05-14 10:14:30.059 +05:30 [INF] Executed ViewResult - view Login executed in 2.2158ms.
+2026-05-14 10:14:30.059 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend) in 2.4294ms
+2026-05-14 10:14:30.059 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:14:30.059 +05:30 [INF] HTTP GET /Auth/Login responded 200 in 2.9487 ms
+2026-05-14 10:14:30.059 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Login - 200 null text/html; charset=utf-8 3.178ms
+2026-05-14 10:15:16.651 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:15:16.653 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:15:16.653 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:15:16.660 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:15:16.660 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:15:16.667 +05:30 [INF] Received HTTP response headers after 6.46ms - 200
+2026-05-14 10:15:16.667 +05:30 [INF] End processing HTTP request after 6.8104ms - 200
+2026-05-14 10:15:16.673 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:15:16.673 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:15:16.674 +05:30 [INF] Received HTTP response headers after 1.4343ms - 200
+2026-05-14 10:15:16.674 +05:30 [INF] End processing HTTP request after 1.7212ms - 200
+2026-05-14 10:15:16.676 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:15:16.683 +05:30 [INF] Executed ViewResult - view Index executed in 7.4341ms.
+2026-05-14 10:15:16.683 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 30.2003ms
+2026-05-14 10:15:16.683 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:15:16.684 +05:30 [INF] HTTP GET /Movies responded 200 in 32.6499 ms
+2026-05-14 10:15:16.684 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 32.9554ms
+2026-05-14 10:16:10.373 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies?search=Inception&categoryId=&minRating=0&minPrice=&maxPrice=&sortBy= - null null
+2026-05-14 10:16:10.374 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:16:10.374 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:16:10.502 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12&search=Inception&minRating=0
+2026-05-14 10:16:10.502 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12&search=Inception&minRating=0
+2026-05-14 10:16:10.978 +05:30 [INF] Received HTTP response headers after 476.0835ms - 200
+2026-05-14 10:16:10.983 +05:30 [INF] End processing HTTP request after 481.0554ms - 200
+2026-05-14 10:16:11.022 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:16:11.022 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:16:11.027 +05:30 [INF] Received HTTP response headers after 4.5528ms - 200
+2026-05-14 10:16:11.027 +05:30 [INF] End processing HTTP request after 4.9237ms - 200
+2026-05-14 10:16:11.044 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:16:11.058 +05:30 [INF] Executed ViewResult - view Index executed in 14.732ms.
+2026-05-14 10:16:11.059 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 685.5766ms
+2026-05-14 10:16:11.060 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:16:11.061 +05:30 [INF] HTTP GET /Movies responded 200 in 686.8927 ms
+2026-05-14 10:16:11.061 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies?search=Inception&categoryId=&minRating=0&minPrice=&maxPrice=&sortBy= - 200 null text/html; charset=utf-8 687.8467ms
+2026-05-14 10:16:39.301 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - null null
+2026-05-14 10:16:39.303 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:16:39.464 +05:30 [INF] Route matched with {action = "Details", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Details(Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:16:39.482 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:16:39.483 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:16:42.431 +05:30 [INF] Received HTTP response headers after 2948.0952ms - 200
+2026-05-14 10:16:42.431 +05:30 [INF] End processing HTTP request after 2948.608ms - 200
+2026-05-14 10:16:42.460 +05:30 [INF] Executing ViewResult, running view Details.
+2026-05-14 10:16:42.665 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:16:42.665 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:16:43.188 +05:30 [INF] Received HTTP response headers after 522.9287ms - 200
+2026-05-14 10:16:43.188 +05:30 [INF] End processing HTTP request after 523.4453ms - 200
+2026-05-14 10:16:43.327 +05:30 [INF] Executed ViewResult - view Details executed in 869.106ms.
+2026-05-14 10:16:43.366 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend) in 3899.2908ms
+2026-05-14 10:16:43.369 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:16:43.369 +05:30 [INF] HTTP GET /Movies/Details/1 responded 200 in 4067.3178 ms
+2026-05-14 10:16:43.369 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - 200 null text/html; charset=utf-8 4069.4101ms
+2026-05-14 10:19:09.546 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-14 10:19:09.679 +05:30 [INF] Now listening on: http://localhost:5132
+2026-05-14 10:19:09.682 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:19:09.683 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:19:09.683 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend
+2026-05-14 10:19:38.762 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:19:38.777 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-05-14 10:19:38.816 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:19:38.845 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:19:38.869 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:19:38.874 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:19:41.027 +05:30 [INF] Received HTTP response headers after 2149.6721ms - 200
+2026-05-14 10:19:41.035 +05:30 [INF] End processing HTTP request after 2170.711ms - 200
+2026-05-14 10:19:41.117 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:19:41.117 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:19:41.154 +05:30 [INF] Received HTTP response headers after 36.6696ms - 200
+2026-05-14 10:19:41.154 +05:30 [INF] End processing HTTP request after 37.8297ms - 200
+2026-05-14 10:19:41.224 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:19:41.354 +05:30 [INF] Executed ViewResult - view Index executed in 132.3623ms.
+2026-05-14 10:19:41.356 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 2510.2611ms
+2026-05-14 10:19:41.357 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:19:41.362 +05:30 [INF] HTTP GET / responded 200 in 2586.4859 ms
+2026-05-14 10:19:41.370 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 2610.0466ms
+2026-05-14 10:19:41.372 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:19:41.379 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:19:41.403 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:19:41.403 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:19:41.403 +05:30 [INF] HTTP GET /js/site.js responded 200 in 21.8135 ms
+2026-05-14 10:19:41.404 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 25.1081ms
+2026-05-14 10:19:41.403 +05:30 [INF] HTTP GET /css/site.css responded 200 in 29.7767 ms
+2026-05-14 10:19:41.408 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 35.4673ms
+2026-05-14 10:19:42.671 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:19:42.675 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:19:42.675 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 3.3918 ms
+2026-05-14 10:19:42.676 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 4.5976ms
+2026-05-14 10:19:45.407 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:19:45.411 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:19:45.412 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:19:45.413 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:19:45.413 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:19:45.434 +05:30 [INF] Received HTTP response headers after 20.5589ms - 200
+2026-05-14 10:19:45.435 +05:30 [INF] End processing HTTP request after 22.0947ms - 200
+2026-05-14 10:19:45.471 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:19:45.471 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:19:45.479 +05:30 [INF] Received HTTP response headers after 7.8547ms - 200
+2026-05-14 10:19:45.479 +05:30 [INF] End processing HTTP request after 8.6637ms - 200
+2026-05-14 10:19:45.487 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:19:45.495 +05:30 [INF] Executed ViewResult - view Index executed in 7.8366ms.
+2026-05-14 10:19:45.495 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 83.495ms
+2026-05-14 10:19:45.496 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:19:45.496 +05:30 [INF] HTTP GET / responded 200 in 88.2737 ms
+2026-05-14 10:19:45.496 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 89.8168ms
+2026-05-14 10:19:45.523 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:19:45.526 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:19:45.526 +05:30 [INF] HTTP GET /css/site.css responded 200 in 2.1687 ms
+2026-05-14 10:19:45.526 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 2.7161ms
+2026-05-14 10:19:45.529 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:19:45.534 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:19:45.536 +05:30 [INF] HTTP GET /js/site.js responded 200 in 5.9558 ms
+2026-05-14 10:19:45.536 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 6.9299ms
+2026-05-14 10:19:46.107 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:19:46.109 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:19:46.109 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 1.7715 ms
+2026-05-14 10:19:46.109 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 2.5785ms
+2026-05-14 10:20:15.011 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:20:15.017 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:20:15.017 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:20:15.025 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:20:15.025 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:20:15.063 +05:30 [INF] Received HTTP response headers after 37.4787ms - 200
+2026-05-14 10:20:15.065 +05:30 [INF] End processing HTTP request after 41.0779ms - 200
+2026-05-14 10:20:15.067 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:20:15.068 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:20:15.174 +05:30 [INF] Received HTTP response headers after 105.0335ms - 200
+2026-05-14 10:20:15.174 +05:30 [INF] End processing HTTP request after 106.7223ms - 200
+2026-05-14 10:20:15.224 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:20:15.228 +05:30 [INF] Executed ViewResult - view Index executed in 4.8042ms.
+2026-05-14 10:20:15.229 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 211.4595ms
+2026-05-14 10:20:15.229 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:20:15.229 +05:30 [INF] HTTP GET / responded 200 in 212.5629 ms
+2026-05-14 10:20:15.229 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 217.9423ms
+2026-05-14 10:20:15.274 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:20:15.276 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:20:15.276 +05:30 [INF] HTTP GET /css/site.css responded 200 in 2.1185 ms
+2026-05-14 10:20:15.276 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 2.4047ms
+2026-05-14 10:20:15.428 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:20:15.436 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:20:15.436 +05:30 [INF] HTTP GET /js/site.js responded 200 in 8.6784 ms
+2026-05-14 10:20:15.437 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 9.6952ms
+2026-05-14 10:20:20.555 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:20:20.579 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:20:20.579 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 4.9456 ms
+2026-05-14 10:20:20.584 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 24.5732ms
+2026-05-14 10:20:30.182 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:20:30.187 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:20:30.378 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:20:30.596 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:20:30.596 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:20:31.426 +05:30 [INF] Received HTTP response headers after 829.9849ms - 200
+2026-05-14 10:20:31.426 +05:30 [INF] End processing HTTP request after 830.5081ms - 200
+2026-05-14 10:20:31.428 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:20:31.428 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:20:31.433 +05:30 [INF] Received HTTP response headers after 5.2254ms - 200
+2026-05-14 10:20:31.433 +05:30 [INF] End processing HTTP request after 5.7613ms - 200
+2026-05-14 10:20:31.621 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:20:32.358 +05:30 [INF] Executed ViewResult - view Index executed in 738.653ms.
+2026-05-14 10:20:32.358 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 1980.2978ms
+2026-05-14 10:20:32.362 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:20:32.362 +05:30 [INF] HTTP GET /Movies responded 200 in 2179.5008 ms
+2026-05-14 10:20:32.362 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 2180.4944ms
+2026-05-14 10:20:32.428 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:20:32.429 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:20:32.433 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:20:32.433 +05:30 [INF] HTTP GET /js/site.js responded 200 in 1.1209 ms
+2026-05-14 10:20:32.433 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 3.7506ms
+2026-05-14 10:20:32.440 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:20:32.440 +05:30 [INF] HTTP GET /css/site.css responded 200 in 6.7474 ms
+2026-05-14 10:20:32.441 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 12.0222ms
+2026-05-14 10:20:35.601 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:20:35.606 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:20:35.606 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 5.2758 ms
+2026-05-14 10:20:35.606 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 5.5763ms
+2026-05-14 10:20:59.141 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:20:59.143 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:20:59.144 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:20:59.235 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:20:59.236 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:20:59.261 +05:30 [INF] Received HTTP response headers after 25.4406ms - 200
+2026-05-14 10:20:59.261 +05:30 [INF] End processing HTTP request after 25.789ms - 200
+2026-05-14 10:20:59.262 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:20:59.262 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:20:59.392 +05:30 [INF] Received HTTP response headers after 130.5044ms - 200
+2026-05-14 10:20:59.393 +05:30 [INF] End processing HTTP request after 131.1298ms - 200
+2026-05-14 10:20:59.404 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:20:59.408 +05:30 [INF] Executed ViewResult - view Index executed in 4.5462ms.
+2026-05-14 10:20:59.408 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 264.6905ms
+2026-05-14 10:20:59.408 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:20:59.408 +05:30 [INF] HTTP GET / responded 200 in 265.7516 ms
+2026-05-14 10:20:59.409 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 268.0227ms
+2026-05-14 10:20:59.441 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:20:59.550 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:20:59.550 +05:30 [INF] HTTP GET /css/site.css responded 200 in 108.8811 ms
+2026-05-14 10:20:59.550 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 109.3107ms
+2026-05-14 10:20:59.590 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:20:59.591 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:20:59.592 +05:30 [INF] HTTP GET /js/site.js responded 200 in 1.3049 ms
+2026-05-14 10:20:59.592 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 2.1709ms
+2026-05-14 10:21:02.458 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:21:02.459 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:21:02.460 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 1.3323 ms
+2026-05-14 10:21:02.460 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 1.7409ms
+2026-05-14 10:21:10.462 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:21:10.468 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:21:10.470 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:21:10.473 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:21:10.476 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:21:10.486 +05:30 [INF] Received HTTP response headers after 10.4237ms - 200
+2026-05-14 10:21:10.486 +05:30 [INF] End processing HTTP request after 12.9123ms - 200
+2026-05-14 10:21:10.487 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:21:10.487 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:21:10.491 +05:30 [INF] Received HTTP response headers after 3.3485ms - 200
+2026-05-14 10:21:10.491 +05:30 [INF] End processing HTTP request after 3.7121ms - 200
+2026-05-14 10:21:10.493 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:21:10.497 +05:30 [INF] Executed ViewResult - view Index executed in 4.0943ms.
+2026-05-14 10:21:10.497 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 26.3235ms
+2026-05-14 10:21:10.497 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:21:10.498 +05:30 [INF] HTTP GET /Movies responded 200 in 36.1571 ms
+2026-05-14 10:21:10.498 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 36.628ms
+2026-05-14 10:21:10.634 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:21:10.640 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:21:10.641 +05:30 [INF] HTTP GET /css/site.css responded 200 in 6.1316 ms
+2026-05-14 10:21:10.641 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 7.0637ms
+2026-05-14 10:21:10.653 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:21:10.659 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:21:10.659 +05:30 [INF] HTTP GET /js/site.js responded 200 in 5.7515 ms
+2026-05-14 10:21:10.659 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 6.0398ms
+2026-05-14 10:21:12.493 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:21:12.602 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:21:12.602 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 109.2620 ms
+2026-05-14 10:21:12.609 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 116.3152ms
+2026-05-14 10:27:10.726 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-14 10:27:10.997 +05:30 [INF] Now listening on: http://localhost:5132
+2026-05-14 10:27:11.003 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:27:11.005 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:27:11.005 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend
+2026-05-14 10:27:48.177 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:27:48.316 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-05-14 10:27:48.518 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:27:48.842 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:27:49.099 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:27:49.112 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:27:56.280 +05:30 [INF] Received HTTP response headers after 7162.9575ms - 200
+2026-05-14 10:27:56.288 +05:30 [INF] End processing HTTP request after 7291.3627ms - 200
+2026-05-14 10:27:56.453 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:27:56.453 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:27:56.538 +05:30 [INF] Received HTTP response headers after 84.0494ms - 200
+2026-05-14 10:27:56.538 +05:30 [INF] End processing HTTP request after 85.8566ms - 200
+2026-05-14 10:27:56.668 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:27:56.900 +05:30 [INF] Executed ViewResult - view Index executed in 234.8321ms.
+2026-05-14 10:27:56.905 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 8061.7521ms
+2026-05-14 10:27:56.909 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:27:56.918 +05:30 [INF] HTTP GET / responded 200 in 8609.5312 ms
+2026-05-14 10:27:57.053 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:27:57.053 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 8882.1605ms
+2026-05-14 10:27:57.059 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:27:57.229 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:27:57.229 +05:30 [INF] HTTP GET /css/site.css responded 200 in 168.7293 ms
+2026-05-14 10:27:57.230 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 171.3258ms
+2026-05-14 10:27:57.232 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:27:57.235 +05:30 [INF] HTTP GET /js/site.js responded 200 in 180.3076 ms
+2026-05-14 10:27:57.236 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 183.4502ms
+2026-05-14 10:27:58.933 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:27:58.935 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:27:58.935 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 1.9813 ms
+2026-05-14 10:27:58.935 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 2.602ms
+2026-05-14 10:28:05.621 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:28:05.629 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:28:05.658 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:28:05.687 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:28:05.688 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:28:06.299 +05:30 [INF] Received HTTP response headers after 611.2311ms - 200
+2026-05-14 10:28:06.300 +05:30 [INF] End processing HTTP request after 613.0944ms - 200
+2026-05-14 10:28:06.302 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:28:06.302 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:28:06.310 +05:30 [INF] Received HTTP response headers after 7.9136ms - 200
+2026-05-14 10:28:06.311 +05:30 [INF] End processing HTTP request after 8.8746ms - 200
+2026-05-14 10:28:06.351 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:28:06.441 +05:30 [INF] Executed ViewResult - view Index executed in 90.9712ms.
+2026-05-14 10:28:06.442 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 783.8089ms
+2026-05-14 10:28:06.442 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:28:06.443 +05:30 [INF] HTTP GET /Movies responded 200 in 819.8899 ms
+2026-05-14 10:28:06.443 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 821.9856ms
+2026-05-14 10:28:08.764 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - null null
+2026-05-14 10:28:08.769 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:28:08.902 +05:30 [INF] Route matched with {action = "Details", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Details(Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:28:08.920 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:28:08.920 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:28:10.532 +05:30 [INF] Received HTTP response headers after 1611.6249ms - 200
+2026-05-14 10:28:10.532 +05:30 [INF] End processing HTTP request after 1612.4473ms - 200
+2026-05-14 10:28:10.540 +05:30 [INF] Executing ViewResult, running view Details.
+2026-05-14 10:28:10.681 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:28:10.682 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:28:10.780 +05:30 [INF] Received HTTP response headers after 98.0628ms - 200
+2026-05-14 10:28:10.780 +05:30 [INF] End processing HTTP request after 99.2525ms - 200
+2026-05-14 10:28:10.799 +05:30 [INF] Executed ViewResult - view Details executed in 262.4476ms.
+2026-05-14 10:28:10.803 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend) in 1901.2636ms
+2026-05-14 10:28:10.803 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:28:10.804 +05:30 [INF] HTTP GET /Movies/Details/1 responded 200 in 2038.9663 ms
+2026-05-14 10:28:10.804 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - 200 null text/html; charset=utf-8 2039.676ms
+2026-05-14 10:28:13.946 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Login - null null
+2026-05-14 10:28:13.947 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:28:13.952 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:28:13.959 +05:30 [INF] Executing ViewResult, running view Login.
+2026-05-14 10:28:14.047 +05:30 [INF] Executed ViewResult - view Login executed in 93.9508ms.
+2026-05-14 10:28:14.048 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend) in 95.6826ms
+2026-05-14 10:28:14.048 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:28:14.049 +05:30 [INF] HTTP GET /Auth/Login responded 200 in 102.5503 ms
+2026-05-14 10:28:14.049 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Login - 200 null text/html; charset=utf-8 103.191ms
+2026-05-14 10:28:16.183 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Register - null null
+2026-05-14 10:28:16.295 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:28:16.311 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:28:16.319 +05:30 [INF] Executing ViewResult, running view Register.
+2026-05-14 10:28:16.527 +05:30 [INF] Executed ViewResult - view Register executed in 212.4024ms.
+2026-05-14 10:28:16.527 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend) in 215.3987ms
+2026-05-14 10:28:16.527 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:28:16.527 +05:30 [INF] HTTP GET /Auth/Register responded 200 in 344.3827 ms
+2026-05-14 10:28:16.527 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Register - 200 null text/html; charset=utf-8 344.7231ms
+2026-05-14 10:32:46.003 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-14 10:32:46.252 +05:30 [INF] Now listening on: http://localhost:5132
+2026-05-14 10:32:46.257 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:32:46.258 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:32:46.259 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend
+2026-05-14 10:33:03.926 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:33:03.982 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-05-14 10:33:04.160 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:04.224 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:33:04.262 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:33:04.267 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:33:08.460 +05:30 [INF] Received HTTP response headers after 4187.2826ms - 200
+2026-05-14 10:33:08.467 +05:30 [INF] End processing HTTP request after 4213.4947ms - 200
+2026-05-14 10:33:08.596 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:33:08.596 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:33:08.670 +05:30 [INF] Received HTTP response headers after 73.6138ms - 200
+2026-05-14 10:33:08.671 +05:30 [INF] End processing HTTP request after 75.1532ms - 200
+2026-05-14 10:33:08.757 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:33:08.943 +05:30 [INF] Executed ViewResult - view Index executed in 189.4942ms.
+2026-05-14 10:33:08.947 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 4721.2549ms
+2026-05-14 10:33:08.948 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:09.073 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:33:09.072 +05:30 [INF] HTTP GET / responded 200 in 4980.8190 ms
+2026-05-14 10:33:09.079 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:33:09.094 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 5171.8029ms
+2026-05-14 10:33:09.115 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:33:09.115 +05:30 [INF] HTTP GET /css/site.css responded 200 in 37.4284 ms
+2026-05-14 10:33:09.116 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:33:09.116 +05:30 [INF] HTTP GET /js/site.js responded 200 in 37.0299 ms
+2026-05-14 10:33:09.116 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 37.3506ms
+2026-05-14 10:33:09.116 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 46.1686ms
+2026-05-14 10:33:09.954 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:33:09.958 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:33:09.958 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 1.8671 ms
+2026-05-14 10:33:09.958 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 4.1939ms
+2026-05-14 10:33:14.453 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:33:14.456 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:14.481 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:33:14.505 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:33:14.505 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:33:14.698 +05:30 [INF] Received HTTP response headers after 193.0678ms - 200
+2026-05-14 10:33:14.699 +05:30 [INF] End processing HTTP request after 194.1361ms - 200
+2026-05-14 10:33:14.700 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:33:14.700 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:33:14.704 +05:30 [INF] Received HTTP response headers after 3.8592ms - 200
+2026-05-14 10:33:14.705 +05:30 [INF] End processing HTTP request after 4.5949ms - 200
+2026-05-14 10:33:14.743 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:33:14.805 +05:30 [INF] Executed ViewResult - view Index executed in 66.3578ms.
+2026-05-14 10:33:14.806 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 324.4304ms
+2026-05-14 10:33:14.806 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:14.806 +05:30 [INF] HTTP GET /Movies responded 200 in 352.4677 ms
+2026-05-14 10:33:14.807 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 353.2685ms
+2026-05-14 10:33:17.425 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - null null
+2026-05-14 10:33:17.429 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:33:17.439 +05:30 [INF] Route matched with {action = "Details", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Details(Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:33:17.447 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:33:17.447 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:33:17.905 +05:30 [INF] Received HTTP response headers after 457.616ms - 200
+2026-05-14 10:33:17.905 +05:30 [INF] End processing HTTP request after 458.2412ms - 200
+2026-05-14 10:33:17.909 +05:30 [INF] Executing ViewResult, running view Details.
+2026-05-14 10:33:17.936 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:33:17.937 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:33:18.004 +05:30 [INF] Received HTTP response headers after 67.4548ms - 200
+2026-05-14 10:33:18.005 +05:30 [INF] End processing HTTP request after 68.5798ms - 200
+2026-05-14 10:33:18.018 +05:30 [INF] Executed ViewResult - view Details executed in 110.8925ms.
+2026-05-14 10:33:18.021 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend) in 582.3642ms
+2026-05-14 10:33:18.022 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:33:18.022 +05:30 [INF] HTTP GET /Movies/Details/1 responded 200 in 596.6757 ms
+2026-05-14 10:33:18.023 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - 200 null text/html; charset=utf-8 597.717ms
+2026-05-14 10:33:21.249 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Categories - null null
+2026-05-14 10:33:21.250 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:21.262 +05:30 [INF] Route matched with {action = "Index", controller = "Categories"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.CategoriesController (MovieMangementFrontend).
+2026-05-14 10:33:21.270 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:33:21.270 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:33:21.298 +05:30 [INF] Received HTTP response headers after 27.7862ms - 200
+2026-05-14 10:33:21.298 +05:30 [INF] End processing HTTP request after 28.0811ms - 200
+2026-05-14 10:33:21.313 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:33:21.330 +05:30 [INF] Executed ViewResult - view Index executed in 21.6877ms.
+2026-05-14 10:33:21.331 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend) in 68.7769ms
+2026-05-14 10:33:21.331 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:21.331 +05:30 [INF] HTTP GET /Categories responded 200 in 81.5568 ms
+2026-05-14 10:33:21.332 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Categories - 200 null text/html; charset=utf-8 82.0792ms
+2026-05-14 10:33:24.445 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Actors - null null
+2026-05-14 10:33:24.446 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:24.457 +05:30 [INF] Route matched with {action = "Index", controller = "Actors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.ActorsController (MovieMangementFrontend).
+2026-05-14 10:33:24.461 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/actors
+2026-05-14 10:33:24.461 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/actors
+2026-05-14 10:33:24.491 +05:30 [INF] Received HTTP response headers after 29.3991ms - 200
+2026-05-14 10:33:24.491 +05:30 [INF] End processing HTTP request after 29.8222ms - 200
+2026-05-14 10:33:24.494 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:33:24.547 +05:30 [INF] Executed ViewResult - view Index executed in 53.7032ms.
+2026-05-14 10:33:24.547 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend) in 89.9024ms
+2026-05-14 10:33:24.547 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend)'
+2026-05-14 10:33:24.547 +05:30 [INF] HTTP GET /Actors responded 200 in 102.4159 ms
+2026-05-14 10:33:24.548 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Actors - 200 null text/html; charset=utf-8 102.8402ms
+2026-05-14 10:33:26.936 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Login - null null
+2026-05-14 10:33:26.941 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:33:26.947 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:33:26.957 +05:30 [INF] Executing ViewResult, running view Login.
+2026-05-14 10:33:26.998 +05:30 [INF] Executed ViewResult - view Login executed in 46.8403ms.
+2026-05-14 10:33:26.998 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend) in 51.3818ms
+2026-05-14 10:33:26.998 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 10:33:26.998 +05:30 [INF] HTTP GET /Auth/Login responded 200 in 61.8491 ms
+2026-05-14 10:33:26.999 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Login - 200 null text/html; charset=utf-8 62.1759ms
+2026-05-14 10:33:29.099 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Register - null null
+2026-05-14 10:33:29.104 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:33:29.107 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 10:33:29.109 +05:30 [INF] Executing ViewResult, running view Register.
+2026-05-14 10:33:29.133 +05:30 [INF] Executed ViewResult - view Register executed in 24.8193ms.
+2026-05-14 10:33:29.133 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend) in 25.4907ms
+2026-05-14 10:33:29.133 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 10:33:29.133 +05:30 [INF] HTTP GET /Auth/Register responded 200 in 33.3611 ms
+2026-05-14 10:33:29.133 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Register - 200 null text/html; charset=utf-8 33.7608ms
+2026-05-14 10:38:49.957 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-14 10:38:50.040 +05:30 [INF] Now listening on: http://localhost:5132
+2026-05-14 10:38:50.042 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:38:50.042 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:38:50.042 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend
+2026-05-14 10:39:08.488 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 10:39:08.498 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-05-14 10:39:08.526 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:39:08.559 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 10:39:08.591 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:39:08.596 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 10:39:10.535 +05:30 [INF] Received HTTP response headers after 1937.1744ms - 200
+2026-05-14 10:39:10.539 +05:30 [INF] End processing HTTP request after 1951.6948ms - 200
+2026-05-14 10:39:10.600 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:39:10.600 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:39:10.627 +05:30 [INF] Received HTTP response headers after 26.6889ms - 200
+2026-05-14 10:39:10.627 +05:30 [INF] End processing HTTP request after 27.5839ms - 200
+2026-05-14 10:39:10.676 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:39:10.791 +05:30 [INF] Executed ViewResult - view Index executed in 116.9793ms.
+2026-05-14 10:39:10.792 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 2232.641ms
+2026-05-14 10:39:10.793 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 10:39:10.797 +05:30 [INF] HTTP GET / responded 200 in 2298.5763 ms
+2026-05-14 10:39:10.803 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 2316.2726ms
+2026-05-14 10:39:10.820 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 10:39:10.820 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 10:39:10.835 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 10:39:10.835 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 10:39:10.835 +05:30 [INF] HTTP GET /css/site.css responded 200 in 13.8699 ms
+2026-05-14 10:39:10.835 +05:30 [INF] HTTP GET /js/site.js responded 200 in 12.8483 ms
+2026-05-14 10:39:10.835 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 14.9645ms
+2026-05-14 10:39:10.835 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 14.8671ms
+2026-05-14 10:39:11.280 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 10:39:11.284 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 10:39:11.284 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 1.3142 ms
+2026-05-14 10:39:11.284 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 3.654ms
+2026-05-14 10:39:13.454 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 10:39:13.456 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:39:13.470 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:39:13.485 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:39:13.485 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 10:39:13.572 +05:30 [INF] Received HTTP response headers after 87.2809ms - 200
+2026-05-14 10:39:13.572 +05:30 [INF] End processing HTTP request after 87.7976ms - 200
+2026-05-14 10:39:13.574 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:39:13.574 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:39:13.575 +05:30 [INF] Received HTTP response headers after 1.7165ms - 200
+2026-05-14 10:39:13.576 +05:30 [INF] End processing HTTP request after 2.0743ms - 200
+2026-05-14 10:39:13.590 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:39:13.617 +05:30 [INF] Executed ViewResult - view Index executed in 28.1542ms.
+2026-05-14 10:39:13.617 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 147.2225ms
+2026-05-14 10:39:13.618 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 10:39:13.618 +05:30 [INF] HTTP GET /Movies responded 200 in 163.2901 ms
+2026-05-14 10:39:13.618 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 163.8629ms
+2026-05-14 10:39:15.782 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - null null
+2026-05-14 10:39:15.785 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:39:15.789 +05:30 [INF] Route matched with {action = "Details", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Details(Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 10:39:15.793 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:39:15.793 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 10:39:15.983 +05:30 [INF] Received HTTP response headers after 189.9625ms - 200
+2026-05-14 10:39:15.983 +05:30 [INF] End processing HTTP request after 190.3684ms - 200
+2026-05-14 10:39:15.985 +05:30 [INF] Executing ViewResult, running view Details.
+2026-05-14 10:39:15.999 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:39:15.999 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 10:39:16.041 +05:30 [INF] Received HTTP response headers after 41.9447ms - 200
+2026-05-14 10:39:16.041 +05:30 [INF] End processing HTTP request after 42.343ms - 200
+2026-05-14 10:39:16.050 +05:30 [INF] Executed ViewResult - view Details executed in 65.8957ms.
+2026-05-14 10:39:16.051 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend) in 261.9138ms
+2026-05-14 10:39:16.052 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 10:39:16.052 +05:30 [INF] HTTP GET /Movies/Details/1 responded 200 in 269.2389 ms
+2026-05-14 10:39:16.052 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - 200 null text/html; charset=utf-8 269.8261ms
+2026-05-14 10:39:18.240 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Categories - null null
+2026-05-14 10:39:18.242 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 10:39:18.247 +05:30 [INF] Route matched with {action = "Index", controller = "Categories"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.CategoriesController (MovieMangementFrontend).
+2026-05-14 10:39:18.248 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:39:18.248 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 10:39:18.251 +05:30 [INF] Received HTTP response headers after 2.7566ms - 200
+2026-05-14 10:39:18.251 +05:30 [INF] End processing HTTP request after 3.0239ms - 200
+2026-05-14 10:39:18.252 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 10:39:18.259 +05:30 [INF] Executed ViewResult - view Index executed in 7.7133ms.
+2026-05-14 10:39:18.259 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend) in 12.2403ms
+2026-05-14 10:39:18.259 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 10:39:18.259 +05:30 [INF] HTTP GET /Categories responded 200 in 19.3361 ms
+2026-05-14 10:39:18.260 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Categories - 200 null text/html; charset=utf-8 19.603ms
+2026-05-14 11:02:05.031 +05:30 [INF] User profile is available. Using 'C:\Users\hp\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-05-14 11:02:05.103 +05:30 [INF] Now listening on: http://localhost:5132
+2026-05-14 11:02:05.105 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 11:02:05.105 +05:30 [INF] Hosting environment: Development
+2026-05-14 11:02:05.105 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend
+2026-05-14 11:02:24.237 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/ - null null
+2026-05-14 11:02:24.247 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-05-14 11:02:24.280 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:24.305 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.HomeController (MovieMangementFrontend).
+2026-05-14 11:02:24.333 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 11:02:24.336 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageSize=8&sortBy=rating
+2026-05-14 11:02:26.155 +05:30 [INF] Received HTTP response headers after 1817.0651ms - 200
+2026-05-14 11:02:26.158 +05:30 [INF] End processing HTTP request after 1828.9088ms - 200
+2026-05-14 11:02:26.204 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 11:02:26.204 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 11:02:26.232 +05:30 [INF] Received HTTP response headers after 28.1767ms - 200
+2026-05-14 11:02:26.232 +05:30 [INF] End processing HTTP request after 29.0124ms - 200
+2026-05-14 11:02:26.273 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 11:02:26.350 +05:30 [INF] Executed ViewResult - view Index executed in 78.9926ms.
+2026-05-14 11:02:26.351 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend) in 2045.2164ms
+2026-05-14 11:02:26.351 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.HomeController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:26.355 +05:30 [INF] HTTP GET / responded 200 in 2107.7612 ms
+2026-05-14 11:02:26.364 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/ - 200 null text/html; charset=utf-8 2127.837ms
+2026-05-14 11:02:26.371 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - null null
+2026-05-14 11:02:26.379 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - null null
+2026-05-14 11:02:26.389 +05:30 [INF] Sending file. Request path: '/js/site.js'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\js\site.js'
+2026-05-14 11:02:26.390 +05:30 [INF] HTTP GET /js/site.js responded 200 in 10.0421 ms
+2026-05-14 11:02:26.390 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/js/site.js?v=vLNsXnpEmrcwnoekLYfBl7Iyi7bukNunAinF9bziTNM - 200 27450 text/javascript 11.386ms
+2026-05-14 11:02:26.390 +05:30 [INF] Sending file. Request path: '/css/site.css'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\css\site.css'
+2026-05-14 11:02:26.391 +05:30 [INF] HTTP GET /css/site.css responded 200 in 19.4810 ms
+2026-05-14 11:02:26.391 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/css/site.css?v=vXBVC1DLqYU4CUzNXlnArx89WkvuqNgKgO44D_Ew_Gk - 200 50697 text/css 20.3615ms
+2026-05-14 11:02:26.816 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/favicon.ico - null null
+2026-05-14 11:02:26.818 +05:30 [INF] Sending file. Request path: '/favicon.ico'. Physical path: 'D:\Adv.Net\Resume Projects\Movie Management System\MovieMangementFrontend\wwwroot\favicon.ico'
+2026-05-14 11:02:26.819 +05:30 [INF] HTTP GET /favicon.ico responded 200 in 2.4630 ms
+2026-05-14 11:02:26.819 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/favicon.ico - 200 5430 image/x-icon 2.9954ms
+2026-05-14 11:02:28.939 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies - null null
+2026-05-14 11:02:28.941 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:28.954 +05:30 [INF] Route matched with {action = "Index", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index(System.String, System.Nullable`1[System.Int32], System.String, System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], System.Nullable`1[System.Decimal], Int32, Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 11:02:28.966 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 11:02:28.967 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies?pageNumber=1&pageSize=12
+2026-05-14 11:02:29.053 +05:30 [INF] Received HTTP response headers after 85.9421ms - 200
+2026-05-14 11:02:29.053 +05:30 [INF] End processing HTTP request after 86.4413ms - 200
+2026-05-14 11:02:29.054 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 11:02:29.054 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 11:02:29.055 +05:30 [INF] Received HTTP response headers after 1.4725ms - 200
+2026-05-14 11:02:29.055 +05:30 [INF] End processing HTTP request after 1.7458ms - 200
+2026-05-14 11:02:29.071 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 11:02:29.095 +05:30 [INF] Executed ViewResult - view Index executed in 24.5016ms.
+2026-05-14 11:02:29.095 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend) in 140.5728ms
+2026-05-14 11:02:29.096 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:29.096 +05:30 [INF] HTTP GET /Movies responded 200 in 157.2170 ms
+2026-05-14 11:02:29.097 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies - 200 null text/html; charset=utf-8 158.0645ms
+2026-05-14 11:02:31.173 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - null null
+2026-05-14 11:02:31.175 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 11:02:31.185 +05:30 [INF] Route matched with {action = "Details", controller = "Movies"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Details(Int32) on controller MovieMangementFrontend.Controllers.MoviesController (MovieMangementFrontend).
+2026-05-14 11:02:31.191 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 11:02:31.191 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1
+2026-05-14 11:02:31.437 +05:30 [INF] Received HTTP response headers after 245.2452ms - 200
+2026-05-14 11:02:31.437 +05:30 [INF] End processing HTTP request after 246.3668ms - 200
+2026-05-14 11:02:31.440 +05:30 [INF] Executing ViewResult, running view Details.
+2026-05-14 11:02:31.457 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 11:02:31.457 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/movies/1/related
+2026-05-14 11:02:31.496 +05:30 [INF] Received HTTP response headers after 39.214ms - 200
+2026-05-14 11:02:31.496 +05:30 [INF] End processing HTTP request after 39.6581ms - 200
+2026-05-14 11:02:31.504 +05:30 [INF] Executed ViewResult - view Details executed in 64.3182ms.
+2026-05-14 11:02:31.506 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend) in 321.1822ms
+2026-05-14 11:02:31.506 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.MoviesController.Details (MovieMangementFrontend)'
+2026-05-14 11:02:31.507 +05:30 [INF] HTTP GET /Movies/Details/1 responded 200 in 332.7373 ms
+2026-05-14 11:02:31.507 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Movies/Details/1 - 200 null text/html; charset=utf-8 333.4338ms
+2026-05-14 11:02:33.704 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Categories - null null
+2026-05-14 11:02:33.704 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:33.707 +05:30 [INF] Route matched with {action = "Index", controller = "Categories"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.CategoriesController (MovieMangementFrontend).
+2026-05-14 11:02:33.708 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/categories
+2026-05-14 11:02:33.708 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/categories
+2026-05-14 11:02:33.715 +05:30 [INF] Received HTTP response headers after 6.2747ms - 200
+2026-05-14 11:02:33.715 +05:30 [INF] End processing HTTP request after 6.6499ms - 200
+2026-05-14 11:02:33.717 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 11:02:33.726 +05:30 [INF] Executed ViewResult - view Index executed in 10.2625ms.
+2026-05-14 11:02:33.726 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend) in 18.6631ms
+2026-05-14 11:02:33.726 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.CategoriesController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:33.726 +05:30 [INF] HTTP GET /Categories responded 200 in 22.1548 ms
+2026-05-14 11:02:33.727 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Categories - 200 null text/html; charset=utf-8 22.6438ms
+2026-05-14 11:02:35.651 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Actors - null null
+2026-05-14 11:02:35.652 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:35.654 +05:30 [INF] Route matched with {action = "Index", controller = "Actors"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller MovieMangementFrontend.Controllers.ActorsController (MovieMangementFrontend).
+2026-05-14 11:02:35.656 +05:30 [INF] Start processing HTTP request GET https://localhost:7200/api/actors
+2026-05-14 11:02:35.656 +05:30 [INF] Sending HTTP request GET https://localhost:7200/api/actors
+2026-05-14 11:02:35.674 +05:30 [INF] Received HTTP response headers after 17.5815ms - 200
+2026-05-14 11:02:35.674 +05:30 [INF] End processing HTTP request after 17.7838ms - 200
+2026-05-14 11:02:35.675 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-14 11:02:35.693 +05:30 [INF] Executed ViewResult - view Index executed in 17.9697ms.
+2026-05-14 11:02:35.693 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend) in 38.3395ms
+2026-05-14 11:02:35.693 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.ActorsController.Index (MovieMangementFrontend)'
+2026-05-14 11:02:35.693 +05:30 [INF] HTTP GET /Actors responded 200 in 41.2808 ms
+2026-05-14 11:02:35.693 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Actors - 200 null text/html; charset=utf-8 41.4852ms
+2026-05-14 11:02:37.605 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Login - null null
+2026-05-14 11:02:37.606 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 11:02:37.607 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 11:02:37.610 +05:30 [INF] Executing ViewResult, running view Login.
+2026-05-14 11:02:37.641 +05:30 [INF] Executed ViewResult - view Login executed in 32.586ms.
+2026-05-14 11:02:37.641 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend) in 33.3574ms
+2026-05-14 11:02:37.641 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Login (MovieMangementFrontend)'
+2026-05-14 11:02:37.641 +05:30 [INF] HTTP GET /Auth/Login responded 200 in 35.6808 ms
+2026-05-14 11:02:37.641 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Login - 200 null text/html; charset=utf-8 36.0419ms
+2026-05-14 11:02:39.574 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5132/Auth/Register - null null
+2026-05-14 11:02:39.576 +05:30 [INF] Executing endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 11:02:39.578 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Register() on controller MovieMangementFrontend.Controllers.AuthController (MovieMangementFrontend).
+2026-05-14 11:02:39.580 +05:30 [INF] Executing ViewResult, running view Register.
+2026-05-14 11:02:39.591 +05:30 [INF] Executed ViewResult - view Register executed in 12.5578ms.
+2026-05-14 11:02:39.591 +05:30 [INF] Executed action MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend) in 13.093ms
+2026-05-14 11:02:39.591 +05:30 [INF] Executed endpoint 'MovieMangementFrontend.Controllers.AuthController.Register (MovieMangementFrontend)'
+2026-05-14 11:02:39.591 +05:30 [INF] HTTP GET /Auth/Register responded 200 in 16.8447 ms
+2026-05-14 11:02:39.591 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5132/Auth/Register - 200 null text/html; charset=utf-8 17.0296ms

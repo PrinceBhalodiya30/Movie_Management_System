@@ -1,0 +1,134 @@
+@using MovieMangementFrontend.Models
+@{
+    ViewData["Title"] = "Experience Cinema Reimagined";
+    var featuredMovies = ViewBag.FeaturedMovies as List<MovieDto> ?? new List<MovieDto>();
+    var categories     = ViewBag.Categories as List<CategoryDto> ?? new List<CategoryDto>();
+}
+
+<!-- HERO SECTION -->
+<div class="hero-banner reveal">
+    <div class="orb orb-gold" style="top:-10%; right:10%; width:400px; height:400px;"></div>
+    <div class="orb orb-ice" style="bottom:10%; left:-5%; width:300px; height:300px;"></div>
+    
+    <div class="hero-content">
+        <h1 class="hero-title">CINEMA <span class="text-gold-gradient">REIMAGINED</span></h1>
+        <p class="hero-sub stagger">
+            <span>Discover the magic of storytelling.</span>
+            <span>Book your next adventure in seconds.</span>
+        </p>
+        <div class="d-flex gap-3 justify-content-center mt-4 reveal" style="transition-delay:0.4s">
+            <a asp-controller="Movies" asp-action="Index" class="btn-gold px-5 py-3">
+                <i class="bi bi-play-fill me-2"></i>EXPLORE MOVIES
+            </a>
+            @if (!User.Identity?.IsAuthenticated ?? true)
+            {
+                <a asp-controller="Auth" asp-action="Register" class="btn-outline-gold px-5 py-3">
+                    JOIN THE CLUB
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- FEATURED MOVIES SECTION -->
+<div class="container-fluid px-0 mb-5">
+    <div class="d-flex align-items-end justify-content-between mb-4 reveal">
+        <div>
+            <h2 class="section-title mb-0">FEATURED <span class="text-gold">NOW</span></h2>
+            <p class="text-dim mb-0">Handpicked cinematic masterpieces for you</p>
+        </div>
+        <a asp-controller="Movies" asp-action="Index" class="text-gold-gradient text-decoration-none font-mono" style="font-size:.85rem">
+            VIEW ALL <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row g-4 stagger">
+        @foreach (var movie in featuredMovies)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="movie-card tilt-item" onclick="location.href='@Url.Action("Details", "Movies", new { id = movie.MovieId })'" style="cursor:pointer">
+                    <div class="movie-poster-wrap">
+                        <img src="@(string.IsNullOrEmpty(movie.PosterUrl) ? "https://via.placeholder.com/300x450?text=No+Poster" : movie.PosterUrl)" alt="@movie.Title" loading="lazy">
+                        <div class="poster-overlay">
+                            <div class="btn-gold rounded-circle p-3">
+                                <i class="bi bi-eye-fill" style="font-size:1.5rem"></i>
+                            </div>
+                        </div>
+                        <div class="poster-badge-top">
+                            <span class="category-chip">@movie.CategoryName</span>
+                            <div class="star-display">
+                                <i class="bi bi-star-fill"></i> @(movie.Rating > 0 ? movie.Rating.Value.ToString("F1") : "N/A")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="movie-card-body">
+                        <h3 class="movie-title">@movie.Title</h3>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="movie-price text-gold">₹@movie.Price</span>
+                            <span class="font-mono text-dim" style="font-size:.7rem">@movie.Duration MIN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- CATEGORIES SECTION -->
+<div class="reveal mt-5 mb-5 p-5 glass-card text-center overflow-hidden position-relative">
+    <div class="orb orb-ember" style="top:50%; left:50%; width:200px; height:200px; transform:translate(-50%,-50%)"></div>
+    <h2 class="section-title mb-2">BROWSE BY <span class="text-ice">GENRE</span></h2>
+    <p class="text-dim mb-4">Find exactly what you're in the mood for</p>
+    
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        @foreach (var cat in categories)
+        {
+            <a asp-controller="Movies" asp-action="Index" asp-route-categoryId="@cat.CategoryId" 
+               class="btn-outline-gold border-soft px-4 py-2 text-decoration-none" 
+               style="background:rgba(255,255,255,0.03); border-radius:50px; color:var(--text-bright)">
+                @cat.Name
+            </a>
+        }
+    </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div class="row g-4 mt-5 mb-5 reveal">
+    <div class="col-md-4">
+        <div class="glass-card p-4 h-100 text-center">
+            <div class="text-gold mb-3" style="font-size:2.5rem"><i class="bi bi-lightning-charge"></i></div>
+            <h4 class="mb-2">INSTANT BOOKING</h4>
+            <p class="text-dim small">Get your tickets in seconds with our optimized checkout flow.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card p-4 h-100 text-center border-glow" style="box-shadow:var(--glow-gold)">
+            <div class="text-gold mb-3" style="font-size:2.5rem"><i class="bi bi-gem"></i></div>
+            <h4 class="mb-2">PREMIUM ACCESS</h4>
+            <p class="text-dim small">Unlock exclusive early previews and member-only screenings.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card p-4 h-100 text-center">
+            <div class="text-gold mb-3" style="font-size:2.5rem"><i class="bi bi-headset"></i></div>
+            <h4 class="mb-2">24/7 SUPPORT</h4>
+            <p class="text-dim small">Our dedicated team is always here to ensure your cinematic journey is smooth.</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Trigger reveal animations on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+    </script>
+}

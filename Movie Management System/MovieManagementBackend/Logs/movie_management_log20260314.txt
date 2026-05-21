@@ -1,0 +1,21 @@
+2026-03-14 11:33:22.040 +05:30 [INF] Now listening on: http://localhost:5010
+2026-03-14 11:33:22.072 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-14 11:33:22.075 +05:30 [INF] Hosting environment: Development
+2026-03-14 11:33:22.075 +05:30 [INF] Content root path: d:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-03-14 11:38:52.326 +05:30 [INF] Now listening on: http://localhost:5010
+2026-03-14 11:38:52.348 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-14 11:38:52.349 +05:30 [INF] Hosting environment: Development
+2026-03-14 11:38:52.349 +05:30 [INF] Content root path: d:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-03-14 19:17:45.217 +05:30 [INF] Now listening on: http://localhost:5010
+2026-03-14 19:17:45.241 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-14 19:17:45.242 +05:30 [INF] Hosting environment: Development
+2026-03-14 19:17:45.242 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-03-14 19:28:53.635 +05:30 [INF] Now listening on: http://localhost:5010
+2026-03-14 19:28:53.736 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-14 19:28:53.738 +05:30 [INF] Hosting environment: Development
+2026-03-14 19:28:53.738 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-03-14 19:29:23.710 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-03-14 19:29:31.795 +05:30 [INF] HTTP GET /api/movies responded 200 in 8082.2180 ms
+2026-03-14 19:29:31.795 +05:30 [INF] HTTP GET /api/movies responded 200 in 5112.1912 ms
+2026-03-14 19:29:32.882 +05:30 [INF] HTTP GET /api/categories responded 200 in 228.8623 ms
+2026-03-14 19:29:32.882 +05:30 [INF] HTTP GET /api/categories responded 200 in 228.8822 ms

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — CINEMANAGE</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+<!-- DYNAMIC BACKGROUND -->
+<div class="ag-dynamic-bg"></div>
+
+<!-- PAGE LOADER -->
+<div id="ag-loader">
+    <div class="ag-spinner"></div>
+</div>
+
+@inject MovieMangementFrontend.Helpers.SessionHelper SessionHelper
+@{
+    var isLogged  = !string.IsNullOrEmpty(SessionHelper.GetToken());
+    var userName  = SessionHelper.GetFullName() ?? "";
+    var role      = SessionHelper.GetUserRole() ?? "";
+    var isAdmin   = role == "Admin";
+    var isManager = role == "Manager";
+    var isStaff   = role == "Staff";
+    var isCustomer= role == "Customer";
+    var firstLetter = userName.Length > 0 ? userName[0].ToString().ToUpper() : "U";
+    var successMsg = TempData["SuccessMessage"]?.ToString();
+    var errorMsg   = TempData["ErrorMessage"]?.ToString();
+}
+
+<!-- Toast data attributes -->
+<span id="__toast_data"
+    data-success="@successMsg"
+    data-error="@errorMsg"
+    style="display:none"></span>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-cinematic fixed-top">
+    <div class="container-fluid px-4">
+
+        <!-- Logo -->
+        <a class="navbar-brand-logo" asp-controller="Movies" asp-action="Index">CINEMANAGE</a>
+
+        <!-- Hamburger -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <i class="bi bi-list" style="font-size:1.6rem;color:var(--accent-gold)"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+            <!-- Center nav -->
+            <ul class="navbar-nav mx-auto gap-1">
+                <li class="nav-item">
+                    <a class="nav-link nav-link-cine" asp-controller="Movies" asp-action="Index">
+                        <i class="bi bi-film me-1"></i>Movies
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-cine" asp-controller="Categories" asp-action="Index">
+                        <i class="bi bi-tags me-1"></i>Categories
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-link-cine" asp-controller="Actors" asp-action="Index">
+                        <i class="bi bi-people me-1"></i>Actors
+                    </a>
+                </li>
+
+                @if (isAdmin || isManager)
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-cine dropdown-toggle" href="#" id="manageDropdown" data-bs-toggle="dropdown">
+                            <i class="bi bi-grid me-1"></i>Manage
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-cine" aria-labelledby="manageDropdown">
+                            <li><a class="dropdown-item-cine" asp-controller="Omdb" asp-action="Search">
+                                <i class="bi bi-cloud-download" style="color:var(--accent-gold)"></i>Import from OMDB
+                                <span class="badge bg-lime ms-1" style="font-size:10px;padding:2px 5px;color:var(--bg-void)">NEW</span>
+                            </a></li>
+                            <li><hr class="dropdown-divider-cine"></li>
+                            <li><a class="dropdown-item-cine" asp-controller="Movies" asp-action="Create">
+                                <i class="bi bi-plus-circle" style="color:var(--accent-lime)"></i>Add Movie
+                            </a></li>
+                            <li><a class="dropdown-item-cine" asp-controller="Categories" asp-action="Index">
+                                <i class="bi bi-tags" style="color:var(--accent-ice)"></i>Categories
+                            </a></li>
+                            <li><a class="dropdown-item-cine" asp-controller="Actors" asp-action="Index">
+                                <i class="bi bi-people" style="color:var(--accent-gold)"></i>Actors
+                            </a></li>
+                            <li><a class="dropdown-item-cine" asp-controller="Admin" asp-action="PromoCodes">
+                                <i class="bi bi-ticket-perforated" style="color:var(--accent-lime)"></i>Promo Codes
+                            </a></li>
+                            <li><a class="dropdown-item-cine" asp-controller="Admin" asp-action="Users">
+                                <i class="bi bi-people-fill" style="color:var(--accent-ice)"></i>User Roles
+                            </a></li>
+                            @if (isAdmin)
+                            {
+                                <li><hr class="dropdown-divider-cine"></li>
+                                <li><a class="dropdown-item-cine" asp-controller="Admin" asp-action="Dashboard">
+                                    <i class="bi bi-speedometer2" style="color:var(--accent-ember)"></i>Dashboard
+                                </a></li>
+                            }
+                        </ul>
+                    </li>
+                }
+
+                @if (isStaff)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-cine" asp-controller="Bookings" asp-action="Index">
+                            <i class="bi bi-receipt me-1"></i>All Bookings
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            <!-- Autocomplete Search -->
+            <div class="ag-search-container me-3 d-none d-lg-block">
+                <i class="bi bi-search ag-search-icon"></i>
+                <input type="text" id="ag-global-search" class="ag-search-input" placeholder="Quick search..." autocomplete="off">
+                <div id="ag-autocomplete-results" class="ag-autocomplete-dropdown hide-scrollbar"></div>
+            </div>
+
+            <!-- Right auth area -->
+            <ul class="navbar-nav align-items-center gap-2">
+                @if (isLogged)
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle p-0 text-decoration-none d-flex align-items-center gap-2"
+                           href="#" id="userDropdown" data-bs-toggle="dropdown">
+                            <div class="avatar-circle">@firstLetter</div>
+                            <div class="d-none d-sm-flex flex-column align-items-start">
+                                <span style="font-size:.88rem;font-weight:600;color:var(--text-bright);line-height:1.2">@userName</span>
+                                <span class="role-badge role-badge-@role.ToLower()">@role</span>
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-cine dropdown-menu-end" aria-labelledby="userDropdown">
+                            @if (isCustomer)
+                            {
+                                <li><a class="dropdown-item-cine" asp-controller="Movies" asp-action="Watchlist">
+                                    <i class="bi bi-heart" style="color:var(--accent-gold)"></i>My Watchlist
+                                </a></li>
+                                <li><a class="dropdown-item-cine" asp-controller="Bookings" asp-action="MyBookings">
+                                    <i class="bi bi-ticket-perforated" style="color:var(--accent-gold)"></i>My Bookings
+                                </a></li>
+                                <li><hr class="dropdown-divider-cine"></li>
+                            }
+                            @if (isAdmin)
+                            {
+                                <li><a class="dropdown-item-cine" asp-controller="Admin" asp-action="Dashboard">
+                                    <i class="bi bi-speedometer2" style="color:var(--accent-ember)"></i>Dashboard
+                                </a></li>
+                                <li><hr class="dropdown-divider-cine"></li>
+                            }
+                            <li>
+                                <form asp-controller="Auth" asp-action="Logout" method="post" class="m-0">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="dropdown-item-cine w-100 text-start" data-no-loader="true"
+                                            style="background:none;border:none;cursor:pointer">
+                                        <i class="bi bi-box-arrow-right" style="color:var(--accent-ember)"></i>Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="btn-outline-gold" asp-controller="Auth" asp-action="Login"
+                           style="padding:.45rem 1.2rem;border-radius:10px;text-decoration:none;font-size:.88rem">
+                            Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn-gold" asp-controller="Auth" asp-action="Register"
+                           style="padding:.45rem 1.2rem;border-radius:10px;text-decoration:none;font-size:.88rem">
+                            Register
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div style="padding-top:76px;flex:1;min-height:calc(100vh - 76px)">
+    <div class="container-fluid px-3 px-md-4" style="padding-bottom:3rem">
+        @RenderBody()
+    </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV (Customer only) -->
+@if (isCustomer)
+{
+    <nav class="mobile-bottom-nav">
+        <div class="d-flex w-100 justify-content-around">
+            <a class="nav-item-mob" asp-controller="Movies" asp-action="Index">
+                <i class="bi bi-film"></i><span>Movies</span>
+            </a>
+            <a class="nav-item-mob" asp-controller="Bookings" asp-action="MyBookings">
+                <i class="bi bi-ticket-perforated"></i><span>Bookings</span>
+            </a>
+            <a class="nav-item-mob" asp-controller="Categories" asp-action="Index">
+                <i class="bi bi-tags"></i><span>Browse</span>
+            </a>
+            <a class="nav-item-mob @(ViewContext.RouteData.Values["Controller"]?.ToString() == "User" && ViewContext.RouteData.Values["Action"]?.ToString() == "Profile" ? "active" : "")" asp-controller="User" asp-action="Profile">
+                <i class="bi bi-person-circle"></i><span>Profile</span>
+            </a>
+        </div>
+    </nav>
+}
+
+<!-- FOOTER -->
+<footer class="footer-cine reveal">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h6 class="mb-3">CINEMANAGE</h6>
+                <p style="color:var(--text-dim);font-size:.85rem;line-height:1.7">
+                    Your ultimate cinematic experience management platform. Discover, book, and manage movies in style.
+                </p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="mb-3" style="color:var(--text-bright)">QUICK LINKS</h6>
+                <a class="footer-link" asp-controller="Movies" asp-action="Index">All Movies</a>
+                <a class="footer-link" asp-controller="Categories" asp-action="Index">Categories</a>
+                <a class="footer-link" asp-controller="Actors" asp-action="Index">Actors</a>
+            </div>
+            <div class="col-md-4">
+                <h6 class="mb-3" style="color:var(--text-bright)">TECH STACK</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var t in new[]{"ASP.NET Core MVC","Bootstrap 5","SQL Server","Serilog"})
+                    {
+                        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.2rem .6rem;border-radius:50px;background:var(--bg-elevated);border:1px solid var(--border-soft);color:var(--text-dim)">@t</span>
+                    }
+                </div>
+            </div>
+        </div>
+        <hr style="border-color:var(--border-soft);margin:1.5rem 0 1rem">
+        <p style="text-align:center;color:var(--text-dim);font-size:.8rem;font-family:'JetBrains Mono',monospace">
+            © @DateTime.Now.Year CINEMANAGE — Built with ASP.NET Core MVC
+        </p>
+    </div>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+<script>
+    // Wire up toast data attrs
+    document.addEventListener('DOMContentLoaded', () => {
+        const el = document.getElementById('__toast_data');
+        if (!el) return;
+        const s = el.dataset.success;
+        const e = el.dataset.error;
+        if (s && s !== '') CineToast.show(s, 'success');
+        if (e && e !== '') CineToast.show(e, 'error');
+    });
+
+    (function() {
+        const input = document.getElementById('ag-global-search');
+        const results = document.getElementById('ag-autocomplete-results');
+        let debounceTimer;
+
+        if (!input) return;
+
+        input.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            const term = input.value.trim();
+            if (term.length < 2) {
+                results.classList.remove('active');
+                return;
+            }
+
+            debounceTimer = setTimeout(async () => {
+                try {
+                    const resp = await fetch(`https://localhost:7200/api/search/autocomplete?term=${term}`); // Adjusting to backend URL
+                    const data = await resp.json();
+                    renderResults(data);
+                } catch (err) { console.error(err); }
+            }, 300);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!input.contains(e.target) && !results.contains(e.target)) {
+                results.classList.remove('active');
+            }
+        });
+
+        function renderResults(data) {
+            let html = '';
+            
+            if (data.movies.length > 0) {
+                html += '<div class="ag-search-group"><div class="ag-search-group-title">Movies</div>';
+                data.movies.forEach(m => {
+                    html += `
+                        <a href="/Movies/Details/${m.movieId}" class="ag-search-item">
+                            <img src="${m.posterUrl || 'https://via.placeholder.com/32x42'}" onerror="this.src='https://via.placeholder.com/32x42?text=?'"/>
+                            <div class="ag-search-item-text">
+                                <span class="ag-search-item-name">${m.title}</span>
+                                <span class="ag-search-item-sub">View Details</span>
+                            </div>
+                        </a>`;
+                });
+                html += '</div>';
+            }
+
+            if (data.actors.length > 0) {
+                html += '<div class="ag-search-group"><div class="ag-search-group-title">Actors</div>';
+                data.actors.forEach(a => {
+                    html += `
+                        <a href="/Actors/Details/${a.actorId}" class="ag-search-item">
+                            <div class="item-icon">${a.name[0]}</div>
+                            <div class="ag-search-item-text">
+                                <span class="ag-search-item-name">${a.name}</span>
+                                <span class="ag-search-item-sub">Filmography</span>
+                            </div>
+                        </a>`;
+                });
+                html += '</div>';
+            }
+
+            if (data.categories.length > 0) {
+                html += '<div class="ag-search-group"><div class="ag-search-group-title">Categories</div>';
+                data.categories.forEach(c => {
+                    html += `
+                        <a href="/Movies?categoryId=${c.categoryId}" class="ag-search-item">
+                            <div class="item-icon"><i class="bi bi-tag"></i></div>
+                            <div class="ag-search-item-text">
+                                <span class="ag-search-item-name">${c.name}</span>
+                                <span class="ag-search-item-sub">Browse Genre</span>
+                            </div>
+                        </a>`;
+                });
+                html += '</div>';
+            }
+
+            if (!html) {
+                html = '<div class="p-3 text-center text-dim" style="font-size:.8rem">No matches found.</div>';
+            }
+
+            results.innerHTML = html;
+            results.classList.add('active');
+        }
+    })();
+</script>
+
+<!-- CUSTOM CURSOR -->
+<div id="ag-cursor-ring"></div>
+<div id="ag-cursor-dot"></div>
+
+<!-- PAGE TRANSITION CURTAIN -->
+<div id="ag-transition-curtain">
+    <div class="curtain-logo">CINEMANAGE</div>
+</div>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

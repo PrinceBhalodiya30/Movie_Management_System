@@ -1,0 +1,178 @@
+2026-05-14 10:07:51.676 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-14 10:07:51.705 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:07:51.706 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:07:51.706 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-14 10:11:56.526 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-14 10:11:56.559 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-14 10:11:56.561 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:11:56.562 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:11:56.562 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-14 10:12:25.640 +05:30 [INF] HTTP GET /api/movies responded 200 in 5124.4520 ms
+2026-05-14 10:12:25.748 +05:30 [INF] HTTP GET /api/categories responded 200 in 26.4319 ms
+2026-05-14 10:12:26.516 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 2.3741 ms
+2026-05-14 10:12:26.542 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 12.7773 ms
+2026-05-14 10:12:53.122 +05:30 [INF] HTTP GET /api/movies responded 200 in 107.9169 ms
+2026-05-14 10:12:53.125 +05:30 [INF] HTTP GET /api/categories responded 200 in 1.0299 ms
+2026-05-14 10:12:53.527 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 26892.7569 ms
+2026-05-14 10:12:53.643 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.0943 ms
+2026-05-14 10:12:53.647 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.5590 ms
+2026-05-14 10:13:03.078 +05:30 [INF] HTTP GET /api/categories responded 200 in 2.7466 ms
+2026-05-14 10:13:03.274 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1077 ms
+2026-05-14 10:13:03.276 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.4084 ms
+2026-05-14 10:13:03.381 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 9707.9006 ms
+2026-05-14 10:13:12.379 +05:30 [INF] HTTP GET /api/actors responded 200 in 36.2751 ms
+2026-05-14 10:13:12.519 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 9137.3412 ms
+2026-05-14 10:13:12.550 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1703 ms
+2026-05-14 10:13:12.555 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.3281 ms
+2026-05-14 10:13:21.965 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 9366.6606 ms
+2026-05-14 10:13:45.049 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 238.2864 ms
+2026-05-14 10:14:29.911 +05:30 [INF] HTTP POST /api/auth/register responded 200 in 622.1401 ms
+2026-05-14 10:15:16.666 +05:30 [INF] HTTP GET /api/movies responded 200 in 2.1699 ms
+2026-05-14 10:15:16.674 +05:30 [INF] HTTP GET /api/categories responded 200 in 0.5667 ms
+2026-05-14 10:15:16.872 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1414 ms
+2026-05-14 10:15:16.986 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 1.5647 ms
+2026-05-14 10:16:10.967 +05:30 [INF] HTTP GET /api/movies responded 200 in 461.1063 ms
+2026-05-14 10:16:11.026 +05:30 [INF] HTTP GET /api/categories responded 200 in 1.4196 ms
+2026-05-14 10:16:11.180 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1191 ms
+2026-05-14 10:16:11.181 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 54109.4797 ms
+2026-05-14 10:16:11.190 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 1.5775 ms
+2026-05-14 10:16:42.427 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 2638.0318 ms
+2026-05-14 10:16:43.187 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 519.4027 ms
+2026-05-14 10:16:43.694 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1194 ms
+2026-05-14 10:16:43.706 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.2898 ms
+2026-05-14 10:16:43.706 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 32508.5267 ms
+2026-05-14 10:19:07.297 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-14 10:19:07.345 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-14 10:19:07.349 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:19:07.350 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:19:07.350 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-14 10:19:41.023 +05:30 [INF] HTTP GET /api/movies responded 200 in 1746.5081 ms
+2026-05-14 10:19:41.154 +05:30 [INF] HTTP GET /api/categories responded 200 in 30.5662 ms
+2026-05-14 10:19:42.025 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 4.6041 ms
+2026-05-14 10:19:42.065 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 17.7809 ms
+2026-05-14 10:19:44.550 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2477.5038 ms
+2026-05-14 10:19:45.426 +05:30 [INF] HTTP GET /api/movies responded 200 in 8.9879 ms
+2026-05-14 10:19:45.477 +05:30 [INF] HTTP GET /api/categories responded 200 in 1.8847 ms
+2026-05-14 10:19:45.914 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1485 ms
+2026-05-14 10:19:45.934 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.8675 ms
+2026-05-14 10:19:48.751 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2807.3639 ms
+2026-05-14 10:20:15.056 +05:30 [INF] HTTP GET /api/movies responded 200 in 27.1623 ms
+2026-05-14 10:20:15.074 +05:30 [INF] HTTP GET /api/categories responded 200 in 4.5577 ms
+2026-05-14 10:20:17.749 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.0910 ms
+2026-05-14 10:20:18.140 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 9.8763 ms
+2026-05-14 10:20:24.172 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 4053.6183 ms
+2026-05-14 10:20:31.425 +05:30 [INF] HTTP GET /api/movies responded 200 in 816.0697 ms
+2026-05-14 10:20:31.432 +05:30 [INF] HTTP GET /api/categories responded 200 in 3.5193 ms
+2026-05-14 10:20:34.116 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.0969 ms
+2026-05-14 10:20:34.894 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 7.7781 ms
+2026-05-14 10:20:38.985 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 3319.7842 ms
+2026-05-14 10:20:59.260 +05:30 [INF] HTTP GET /api/movies responded 200 in 13.0304 ms
+2026-05-14 10:20:59.391 +05:30 [INF] HTTP GET /api/categories responded 200 in 4.2780 ms
+2026-05-14 10:21:01.568 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.0756 ms
+2026-05-14 10:21:01.838 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 4.7878 ms
+2026-05-14 10:21:06.805 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 4946.9922 ms
+2026-05-14 10:21:10.485 +05:30 [INF] HTTP GET /api/movies responded 200 in 7.1217 ms
+2026-05-14 10:21:10.490 +05:30 [INF] HTTP GET /api/categories responded 200 in 0.7753 ms
+2026-05-14 10:21:11.878 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1574 ms
+2026-05-14 10:21:12.084 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 5.4826 ms
+2026-05-14 10:21:15.702 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 3604.0989 ms
+2026-05-14 10:27:10.019 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-14 10:27:10.107 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-14 10:27:10.114 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:27:10.116 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:27:10.116 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-14 10:27:56.277 +05:30 [INF] HTTP GET /api/movies responded 200 in 5760.8161 ms
+2026-05-14 10:27:56.537 +05:30 [INF] HTTP GET /api/categories responded 200 in 73.9622 ms
+2026-05-14 10:27:58.086 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 7.8679 ms
+2026-05-14 10:27:58.141 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 21.6379 ms
+2026-05-14 10:28:06.297 +05:30 [INF] HTTP GET /api/movies responded 200 in 600.6455 ms
+2026-05-14 10:28:06.308 +05:30 [INF] HTTP GET /api/categories responded 200 in 4.5602 ms
+2026-05-14 10:28:06.491 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 1.0127 ms
+2026-05-14 10:28:06.611 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.7707 ms
+2026-05-14 10:28:06.876 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 8412.8387 ms
+2026-05-14 10:28:10.528 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 1602.2967 ms
+2026-05-14 10:28:10.779 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 96.2338 ms
+2026-05-14 10:28:10.932 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.3275 ms
+2026-05-14 10:28:10.937 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.3257 ms
+2026-05-14 10:28:11.063 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 4321.8945 ms
+2026-05-14 10:28:14.213 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 3136.0658 ms
+2026-05-14 10:32:36.226 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-14 10:32:36.258 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-14 10:32:36.260 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:32:36.261 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:32:36.261 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-14 10:33:08.457 +05:30 [INF] HTTP GET /api/movies responded 200 in 3385.6549 ms
+2026-05-14 10:33:08.670 +05:30 [INF] HTTP GET /api/categories responded 200 in 62.6348 ms
+2026-05-14 10:33:09.705 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 3.8399 ms
+2026-05-14 10:33:09.867 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 31.0346 ms
+2026-05-14 10:33:14.698 +05:30 [INF] HTTP GET /api/movies responded 200 in 190.6078 ms
+2026-05-14 10:33:14.704 +05:30 [INF] HTTP GET /api/categories responded 200 in 2.6069 ms
+2026-05-14 10:33:14.940 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.3549 ms
+2026-05-14 10:33:14.949 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 2.4411 ms
+2026-05-14 10:33:14.976 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 5021.8088 ms
+2026-05-14 10:33:17.904 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 455.1273 ms
+2026-05-14 10:33:18.003 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 65.2161 ms
+2026-05-14 10:33:18.146 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1626 ms
+2026-05-14 10:33:18.150 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.5149 ms
+2026-05-14 10:33:18.182 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 3221.7080 ms
+2026-05-14 10:33:21.282 +05:30 [INF] HTTP GET /api/categories responded 200 in 5.8915 ms
+2026-05-14 10:33:21.371 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.3028 ms
+2026-05-14 10:33:21.378 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.5385 ms
+2026-05-14 10:33:21.407 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 3219.8742 ms
+2026-05-14 10:33:24.490 +05:30 [INF] HTTP GET /api/actors responded 200 in 26.4468 ms
+2026-05-14 10:33:24.597 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 3191.6719 ms
+2026-05-14 10:33:24.659 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.3589 ms
+2026-05-14 10:33:24.667 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.9760 ms
+2026-05-14 10:33:27.010 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2329.8133 ms
+2026-05-14 10:38:45.226 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-14 10:38:45.250 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-14 10:38:45.252 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 10:38:45.253 +05:30 [INF] Hosting environment: Development
+2026-05-14 10:38:45.253 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-14 10:39:10.533 +05:30 [INF] HTTP GET /api/movies responded 200 in 1749.3206 ms
+2026-05-14 10:39:10.627 +05:30 [INF] HTTP GET /api/categories responded 200 in 22.5009 ms
+2026-05-14 10:39:11.151 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 2.6321 ms
+2026-05-14 10:39:11.183 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 12.7960 ms
+2026-05-14 10:39:13.572 +05:30 [INF] HTTP GET /api/movies responded 200 in 85.4569 ms
+2026-05-14 10:39:13.575 +05:30 [INF] HTTP GET /api/categories responded 200 in 1.0630 ms
+2026-05-14 10:39:13.644 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1346 ms
+2026-05-14 10:39:13.653 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 1.1454 ms
+2026-05-14 10:39:13.697 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2504.4667 ms
+2026-05-14 10:39:15.983 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 188.7174 ms
+2026-05-14 10:39:16.041 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 40.7134 ms
+2026-05-14 10:39:16.072 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.0736 ms
+2026-05-14 10:39:16.075 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.5405 ms
+2026-05-14 10:39:16.109 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2407.5044 ms
+2026-05-14 10:39:18.250 +05:30 [INF] HTTP GET /api/categories responded 200 in 1.4434 ms
+2026-05-14 10:39:18.286 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1195 ms
+2026-05-14 10:39:18.289 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.2954 ms
+2026-05-14 10:39:18.304 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2187.5314 ms
+2026-05-14 10:39:20.257 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 1946.5416 ms
+2026-05-14 11:02:00.697 +05:30 [INF] Now listening on: https://localhost:7200
+2026-05-14 11:02:00.724 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-14 11:02:00.726 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-14 11:02:00.726 +05:30 [INF] Hosting environment: Development
+2026-05-14 11:02:00.726 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-14 11:02:26.153 +05:30 [INF] HTTP GET /api/movies responded 200 in 1606.2879 ms
+2026-05-14 11:02:26.232 +05:30 [INF] HTTP GET /api/categories responded 200 in 23.9515 ms
+2026-05-14 11:02:26.696 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 3.6003 ms
+2026-05-14 11:02:26.716 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 9.8026 ms
+2026-05-14 11:02:29.052 +05:30 [INF] HTTP GET /api/movies responded 200 in 84.5445 ms
+2026-05-14 11:02:29.055 +05:30 [INF] HTTP GET /api/categories responded 200 in 0.9179 ms
+2026-05-14 11:02:29.124 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.4941 ms
+2026-05-14 11:02:29.128 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.5584 ms
+2026-05-14 11:02:29.170 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2448.9890 ms
+2026-05-14 11:02:31.436 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 242.5734 ms
+2026-05-14 11:02:31.495 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 37.9822 ms
+2026-05-14 11:02:31.558 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.0673 ms
+2026-05-14 11:02:31.564 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.2403 ms
+2026-05-14 11:02:31.579 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2408.9376 ms
+2026-05-14 11:02:33.714 +05:30 [INF] HTTP GET /api/categories responded 200 in 4.1059 ms
+2026-05-14 11:02:33.748 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1723 ms
+2026-05-14 11:02:33.751 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.5756 ms
+2026-05-14 11:02:33.765 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 2186.0789 ms
+2026-05-14 11:02:35.673 +05:30 [INF] HTTP GET /api/actors responded 200 in 15.6314 ms
+2026-05-14 11:02:35.704 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 1933.1668 ms
+2026-05-14 11:02:35.725 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1143 ms
+2026-05-14 11:02:35.730 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.3473 ms
+2026-05-14 11:02:37.654 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 1911.9738 ms

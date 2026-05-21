@@ -1,0 +1,172 @@
+@model MovieMangementFrontend.Models.PagedResponse<MovieMangementFrontend.Models.BookingDto>
+@inject MovieMangementFrontend.Helpers.SessionHelper SessionHelper
+@{
+    ViewData["Title"] = "All Bookings";
+    var role = SessionHelper.GetUserRole() ?? "";
+    var canUpdate = role == "Admin" || role == "Manager" || role == "Staff";
+    var statuses = new[]{"All","Pending","Packed","Dispatched","Delivered"};
+    var filterStatus = ViewBag.StatusFilter as string ?? "All";
+}
+
+<!-- Hero -->
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+    <div>
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.04em" class="text-gold-gradient">ALL BOOKINGS</h1>
+        <p style="color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:.82rem">
+            @Model.TotalCount total · Page @Model.PageNumber of @Model.TotalPages
+        </p>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="filter-bar mb-4">
+    <form asp-action="Index" method="get" id="filterForm">
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+            @foreach (var s in statuses)
+            {
+                <button type="submit" name="statusFilter" value="@s"
+                        class="status-pill-tab @(filterStatus==s?"active":"")">
+                    @s
+                </button>
+            }
+        </div>
+        <div class="row g-2">
+            <div class="col-md-3">
+                <input name="customerSearch" class="ag-input" placeholder="Search customer name..."
+                       value="@(ViewBag.CustomerSearch as string ?? "")" style="font-size:.88rem" />
+            </div>
+            <div class="col-md-2">
+                <input name="dateFrom" type="date" class="ag-input" style="color-scheme:dark;font-size:.88rem"
+                       value="@(ViewBag.DateFrom as string ?? "")" />
+            </div>
+            <div class="col-md-2">
+                <input name="dateTo" type="date" class="ag-input" style="color-scheme:dark;font-size:.88rem"
+                       value="@(ViewBag.DateTo as string ?? "")" />
+            </div>
+            <div class="col-auto d-flex gap-2">
+                <button type="submit" class="btn-gold" style="padding:.5rem 1.2rem;font-size:.88rem">
+                    <i class="bi bi-funnel me-1"></i>Apply
+                </button>
+                <a asp-action="Index" class="btn-outline-gold" style="padding:.5rem 1.1rem;font-size:.88rem;text-decoration:none;border-radius:12px;display:flex;align-items:center">
+                    <i class="bi bi-x-lg me-1"></i>Reset
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (!Model.Data.Any())
+{
+    <div class="empty-state"><div class="empty-filmstrip"><i class="bi bi-receipt"></i></div>
+        <h3>NO BOOKINGS FOUND</h3>
+        <p style="color:var(--text-dim)">Try adjusting your filters.</p>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-column gap-3 stagger">
+    @foreach (var b in Model.Data)
+    {
+        var stat = b.PaymentStatus ?? "Pending";
+        var statClass = stat switch { "Delivered"=>"status-delivered","Dispatched"=>"status-dispatched","Packed"=>"status-packed",_=>"status-pending" };
+        var steps = new[]{"Pending","Packed","Dispatched","Delivered"};
+        var curIdx = Array.IndexOf(steps, stat);
+        <div class="booking-card reveal" data-expandable="true" data-booking-row="@b.BookingId">
+            <div class="p-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <!-- ID + Date -->
+                <div class="d-flex align-items-center gap-3">
+                    <span class="booking-id-pill">#@b.BookingId.ToString("D5")</span>
+                    <div>
+                        <div style="font-size:.78rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace">@b.BookingDate.ToString("MMM dd, yyyy")</div>
+                        <div style="font-size:.85rem;color:var(--text-bright)">User #@b.UserId</div>
+                    </div>
+                </div>
+
+                <!-- Movie info -->
+                <div style="font-size:.88rem;color:var(--text-dim)">
+                    <i class="bi bi-film me-1"></i>
+                    @(b.Items.FirstOrDefault()?.MovieTitle ?? "—")
+                    @if (b.Items.Count > 1) { <span> +@(b.Items.Count-1) more</span> }
+                </div>
+
+                <!-- Total + Status + Update -->
+                <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <span style="font-family:'JetBrains Mono',monospace;color:var(--accent-gold);font-weight:700">
+                        Rs.@b.TotalAmount.ToString("F2")
+                    </span>
+                    @if (canUpdate)
+                    {
+                        <form asp-action="UpdateStatus" method="post" class="d-flex align-items-center gap-2" style="margin:0">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@b.BookingId" />
+                            <select name="status" class="ag-input status-select" style="padding:.35rem .8rem;font-size:.82rem;width:auto">
+                                @foreach (var s in steps) {
+                                    <option value="@s" selected="@(s==stat)">@s</option>
+                                }
+                            </select>
+                            <button type="submit" class="status-update-btn btn-gold"
+                                    style="display:none;padding:.35rem .9rem;font-size:.8rem;border-radius:8px;border:none;cursor:pointer">
+                                <i class="bi bi-check2 me-1"></i>Update
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="status-badge @statClass">@stat</span>
+                    }
+                    <i class="bi bi-chevron-down expand-icon" style="color:var(--text-dim);transition:transform .3s"></i>
+                </div>
+            </div>
+
+            <!-- Expandable timeline + items -->
+            <div class="booking-expand-content">
+                <div style="border-top:1px solid var(--border-soft);padding:1rem 1.25rem;background:var(--bg-elevated)">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <p style="font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.75rem">ITEMS</p>
+                            @foreach (var item in b.Items)
+                            {
+                                <div class="d-flex justify-content-between mb-2" style="font-size:.85rem">
+                                    <span style="color:var(--text-bright)">@item.MovieTitle</span>
+                                    <span style="font-family:'JetBrains Mono',monospace;color:var(--accent-gold)">
+                                        @item.Quantity × Rs.@item.Price.ToString("F2")
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <p style="font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.75rem">STATUS TIMELINE</p>
+                            @for (int si = 0; si < steps.Length; si++) {
+                                var isDone = si < curIdx; var isCur = si == curIdx;
+                                <div class="timeline-step">
+                                    <div class="timeline-dot @(isDone?"done":isCur?"current":"upcoming")"></div>
+                                    <span style="font-size:.82rem;color:@(isDone||isCur?"var(--text-bright)":"var(--text-dim)")">@steps[si]</span>
+                                    @if (isDone) { <i class="bi bi-check2 ms-auto" style="color:var(--accent-gold)"></i> }
+                                </div>
+                                @if (si < steps.Length - 1) { <div class="timeline-line @(si<curIdx?"done-line":"")"></div> }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <div class="d-flex justify-content-center mt-4">
+            <div class="cine-pagination">
+                @if (Model.PageNumber > 1) {
+                    <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber-1)" asp-route-statusFilter="@filterStatus" class="page-pill"><i class="bi bi-chevron-left"></i></a>
+                }
+                @for (int p = Math.Max(1,Model.PageNumber-2); p <= Math.Min(Model.TotalPages,Model.PageNumber+2); p++) {
+                    <a asp-action="Index" asp-route-pageNumber="@p" asp-route-statusFilter="@filterStatus" class="page-pill @(p==Model.PageNumber?"active":"")">@p</a>
+                }
+                @if (Model.PageNumber < Model.TotalPages) {
+                    <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber+1)" asp-route-statusFilter="@filterStatus" class="page-pill"><i class="bi bi-chevron-right"></i></a>
+                }
+            </div>
+        </div>
+    }
+}

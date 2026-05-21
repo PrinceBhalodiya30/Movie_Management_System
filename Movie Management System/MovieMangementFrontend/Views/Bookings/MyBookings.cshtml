@@ -1,0 +1,187 @@
+@model List<MovieMangementFrontend.Models.BookingDto>
+@{
+    ViewData["Title"] = "My Bookings";
+    var statusIcons = new Dictionary<string,string> {
+        {"Pending","bi-clock text-gold"},
+        {"Packed","bi-box-seam text-ice"},
+        {"Dispatched","bi-truck text-ice"},
+        {"Delivered","bi-check-circle-fill text-lime"},
+        {"Cancelled","bi-x-circle text-ember"}
+    };
+}
+
+<!-- Hero strip -->
+<div class="hero-banner mt-2 mb-4" style="min-height:180px">
+    <div class="orb orb-gold" style="width:300px;height:300px;top:-100px;right:-50px;opacity:.5"></div>
+    <div class="hero-content">
+        <h1 class="hero-title text-gold-gradient" style="font-size:clamp(2.5rem,6vw,4.5rem)">MY BOOKINGS</h1>
+        <p style="color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:.85rem">
+            @Model.Count booking@(Model.Count!=1?"s":"") total
+        </p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-filmstrip"><i class="bi bi-ticket-perforated"></i></div>
+        <h3 class="text-gold-gradient">NO BOOKINGS YET</h3>
+        <p style="color:var(--text-dim);margin:.75rem 0 1.5rem">Explore our movies and make your first booking!</p>
+        <a asp-controller="Movies" asp-action="Index" class="btn-gold" style="text-decoration:none;padding:.75rem 2.5rem;border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em">
+            <i class="bi bi-film me-2"></i>BROWSE MOVIES
+        </a>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-column gap-3 stagger">
+        @foreach (var b in Model.OrderByDescending(x => x.BookingDate))
+        {
+            var stat      = b.PaymentStatus ?? "Pending";
+            var statClass = stat switch { "Delivered" => "status-delivered","Dispatched"=>"status-dispatched","Packed"=>"status-packed","Cancelled"=>"status-pending",_=>"status-pending" };
+            var icon      = statusIcons.GetValueOrDefault(stat, "bi-clock text-gold");
+            <div class="booking-card reveal" data-expandable="true">
+                <div class="p-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <!-- Booking ID -->
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="booking-id-pill">#@b.BookingId.ToString("D5")</span>
+                        <div>
+                            <div style="font-size:.82rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace">
+                                @b.BookingDate.ToString("MMM dd, yyyy · HH:mm")
+                            </div>
+                            <div style="font-size:.9rem;color:var(--text-bright);font-weight:600">
+                                @b.Items.Count item@(b.Items.Count!=1?"s":"")
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Movie thumb + info (first item) -->
+                    @if (b.Items.Any())
+                    {
+                        <div style="color:var(--text-dim);font-size:.88rem">
+                            <i class="bi bi-film me-1"></i>@b.Items.First().MovieTitle
+                            @if (b.Items.Count > 1) { <span> +@(b.Items.Count-1) more</span> }
+                        </div>
+                    }
+
+                    <!-- Right side: total + status -->
+                    <div class="d-flex align-items-center gap-3">
+                        <span style="font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--accent-gold);font-weight:700">
+                            Rs.@b.TotalAmount.ToString("F2")
+                        </span>
+                        <span class="status-badge @statClass">
+                            <i class="bi @icon"></i>@stat
+                        </span>
+                        <i class="bi bi-chevron-down expand-icon" style="color:var(--text-dim);transition:transform .3s"></i>
+                    </div>
+                </div>
+
+                <!-- Expandable detail -->
+                <div class="booking-expand-content">
+                    <div style="border-top:1px solid var(--border-soft);padding:1rem 1.25rem;background:var(--bg-elevated)">
+                        <p style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.75rem">BOOKING ITEMS</p>
+                        @foreach (var item in b.Items)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-2 py-2"
+                                 style="border-bottom:1px solid var(--border-soft);font-size:.88rem">
+                                <div style="display:flex; flex-direction:column;">
+                                    <span style="color:var(--text-bright)">@item.MovieTitle</span>
+                                    @if (!string.IsNullOrEmpty(item.SeatNumber)) {
+                                        <span style="font-size:.7rem; color:var(--accent-gold); text-transform:uppercase; letter-spacing:.05em">Seats: @item.SeatNumber</span>
+                                    }
+                                </div>
+                                <span style="font-family:'JetBrains Mono',monospace;color:var(--text-dim)">
+                                    @item.Quantity × Rs.@item.Price.ToString("F2")
+                                </span>
+                                <span style="font-family:'JetBrains Mono',monospace;color:var(--accent-gold)">
+                                    = Rs.@((item.Quantity * item.Price).ToString("F2"))
+                                </span>
+                            </div>
+                        }
+                        <div style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--accent-gold);font-weight:700;margin-top:.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div class="d-flex gap-2">
+                                <a asp-action="DownloadInvoice" asp-route-id="@b.BookingId" class="btn-outline-gold" style="padding:.4rem 1rem; font-size:.8rem; text-decoration:none; border-radius:8px;">
+                                    <i class="bi bi-file-earmark-pdf me-1"></i>INVOICE
+                                </a>
+                                <button type="button" class="btn-gold" style="padding:.4rem 1rem; font-size:.8rem; border-radius:8px;" onclick="showTicket(@b.BookingId, '@b.BookingDate.ToString("yyyy-MM-dd")')">
+                                    <i class="bi bi-qr-code me-1"></i>E-TICKET
+                                </button>
+                            </div>
+                            <span>Total: Rs.@b.TotalAmount.ToString("F2")</span>
+                        </div>
+
+                        @if (stat == "Pending")
+                        {
+                            <div class="mt-4 pt-3 border-top" style="border-color:var(--border-soft) !important; text-align:right;">
+                                <form asp-action="Cancel" method="post" onsubmit="return confirm('Are you sure you want to cancel this booking?')">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@b.BookingId" />
+                                    <button type="submit" class="btn-danger-ember" style="padding:.5rem 1.2rem; font-size:.85rem; border-radius:10px;">
+                                        <i class="bi bi-x-circle me-1"></i>CANCEL BOOKING
+                                    </button>
+                                </form>
+                            </div>
+                        }
+
+                        <!-- Status timeline -->
+                        <div class="mt-3 pt-3" style="border-top:1px solid var(--border-soft)">
+                            <p style="font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.75rem">STATUS TIMELINE</p>
+                            @{ var steps = new[]{"Pending","Packed","Dispatched","Delivered"}; var curIdx = Array.IndexOf(steps, stat); }
+                            @for (int si = 0; si < steps.Length; si++) {
+                                var isDone    = si < curIdx;
+                                var isCurrent = si == curIdx;
+                                <div class="timeline-step">
+                                    <div class="timeline-dot @(isDone?"done":isCurrent?"current":"upcoming")"></div>
+                                    <span style="font-size:.85rem;color:@(isDone||isCurrent?"var(--text-bright)":"var(--text-dim)")">@steps[si]</span>
+                                    @if (isDone) { <i class="bi bi-check2 ms-auto" style="color:var(--accent-gold)"></i> }
+                                </div>
+                                @if (si < steps.Length - 1) { <div class="timeline-line @(si<curIdx?"done-line":"")"></div> }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<!-- Ticket Modal -->
+<div id="ticketModal" class="ag-modal">
+    <div class="ag-modal-content" style="max-width:400px; padding:0; background:transparent; border:none;">
+        <div class="e-ticket">
+            <div class="ticket-header">
+                <h3 style="font-family:'Bebas Neue',sans-serif; margin:0; letter-spacing:.05em">ADMIT ONE</h3>
+                <div class="ticket-status-pill">CINEMA PASS</div>
+            </div>
+            <div class="ticket-body">
+                <div class="qr-container">
+                    <img id="ticketQR" src="" alt="QR Code" style="width:160px; height:160px; border-radius:12px;" />
+                </div>
+                <div class="mt-4 text-center">
+                    <div id="ticketID" style="font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--accent-gold); margin-bottom:.5rem">#00000</div>
+                    <div id="ticketDate" style="font-size:.9rem; color:var(--text-bright); font-weight:600">-- --- ----</div>
+                </div>
+                <div class="ticket-perforation"></div>
+                <div class="p-3 text-center" style="font-size:.75rem; color:var(--text-dim); opacity:0.7">
+                    PRESENT THIS QR CODE AT THE CINEMA ENTRANCE
+                </div>
+            </div>
+        </div>
+        <button class="btn-gold w-100 mt-3" style="border-radius:12px; font-family:'Bebas Neue',sans-serif; font-size:1.2rem;" onclick="closeTicket()">CLOSE</button>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function showTicket(id, date) {
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BKG-${id}-${date}&bgcolor=255-255-255&color=0-0-0`;
+    document.getElementById('ticketQR').src = qrUrl;
+    document.getElementById('ticketID').textContent = '#' + String(id).padStart(5, '0');
+    document.getElementById('ticketDate').textContent = date;
+    document.getElementById('ticketModal').classList.add('show');
+}
+function closeTicket() {
+    document.getElementById('ticketModal').classList.remove('show');
+}
+</script>
+}

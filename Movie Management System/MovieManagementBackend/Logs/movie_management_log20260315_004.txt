@@ -1,0 +1,97 @@
+2026-03-15 22:42:49.325 +05:30 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address https://127.0.0.1:7200: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+ ---> System.Net.Sockets.SocketException (10048): Only one usage of each socket address (protocol/network address/port) is normally permitted.
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__15_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-03-15 22:47:20.504 +05:30 [INF] Now listening on: https://localhost:7200
+2026-03-15 22:47:20.538 +05:30 [INF] Now listening on: http://localhost:5010
+2026-03-15 22:47:20.540 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-15 22:47:20.540 +05:30 [INF] Hosting environment: Development
+2026-03-15 22:47:20.540 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-03-15 22:47:48.898 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 1.6534 ms
+2026-03-15 22:50:11.601 +05:30 [INF] Now listening on: https://localhost:7200
+2026-03-15 22:50:11.624 +05:30 [INF] Now listening on: http://localhost:5010
+2026-03-15 22:50:11.626 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-15 22:50:11.626 +05:30 [INF] Hosting environment: Development
+2026-03-15 22:50:11.626 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-03-15 22:50:43.386 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 3.1555 ms
+2026-03-15 22:50:46.288 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 2885.8201 ms
+2026-03-15 22:51:03.872 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 17568.8577 ms
+2026-03-15 22:51:21.327 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 1.1080 ms
+2026-03-15 22:51:26.448 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 5091.4400 ms
+2026-03-15 22:51:47.073 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.3238 ms
+2026-03-15 22:51:47.417 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 337.5018 ms
+2026-03-15 22:51:53.634 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.4546 ms
+2026-03-15 22:51:53.866 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 229.4164 ms
+2026-03-15 22:52:14.040 +05:30 [INF] HTTP GET /api/movies responded 307 in 0.1101 ms
+2026-03-15 22:52:14.474 +05:30 [INF] HTTP GET /api/movies responded 200 in 430.1379 ms
+2026-03-15 22:52:14.626 +05:30 [INF] HTTP GET /api/categories responded 307 in 0.0696 ms
+2026-03-15 22:52:14.661 +05:30 [INF] HTTP GET /api/categories responded 200 in 32.7057 ms
+2026-03-15 22:52:14.887 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.3233 ms
+2026-03-15 22:52:14.891 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.8231 ms
+2026-03-15 22:52:38.569 +05:30 [INF] HTTP GET /api/movies/1 responded 307 in 0.0821 ms
+2026-03-15 22:52:38.953 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 381.4374 ms
+2026-03-15 22:52:38.988 +05:30 [INF] HTTP GET /api/movies/1/related responded 307 in 0.0389 ms
+2026-03-15 22:52:39.061 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 70.8654 ms
+2026-03-15 22:52:39.124 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1211 ms
+2026-03-15 22:52:39.128 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.4364 ms
+2026-03-15 22:52:39.168 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 24243.6065 ms
+2026-03-15 22:53:43.346 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 64184.7204 ms
+2026-03-15 22:53:48.725 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.0583 ms
+2026-03-15 22:53:48.913 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 173.1107 ms
+2026-03-15 22:54:06.687 +05:30 [INF] HTTP POST /api/auth/register responded 307 in 0.0518 ms
+2026-03-15 22:54:07.100 +05:30 [INF] HTTP POST /api/auth/register responded 200 in 411.0949 ms
+2026-03-15 22:54:12.859 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.1279 ms
+2026-03-15 22:54:13.020 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 157.2554 ms
+2026-03-15 22:54:13.037 +05:30 [INF] HTTP GET /api/movies responded 307 in 0.0301 ms
+2026-03-15 22:54:13.040 +05:30 [INF] HTTP GET /api/movies responded 200 in 1.8607 ms
+2026-03-15 22:54:13.043 +05:30 [INF] HTTP GET /api/categories responded 307 in 0.0672 ms
+2026-03-15 22:54:13.045 +05:30 [INF] HTTP GET /api/categories responded 200 in 1.0943 ms
+2026-03-15 22:54:13.123 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1641 ms
+2026-03-15 22:54:13.126 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.4273 ms
+2026-03-15 22:54:32.525 +05:30 [INF] HTTP GET /api/movies responded 307 in 0.0517 ms
+2026-03-15 22:54:32.529 +05:30 [INF] HTTP GET /api/movies responded 200 in 1.8726 ms
+2026-03-15 22:54:32.531 +05:30 [INF] HTTP GET /api/categories responded 307 in 0.0591 ms
+2026-03-15 22:54:32.533 +05:30 [INF] HTTP GET /api/categories responded 200 in 1.4885 ms
+2026-03-15 22:54:32.567 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 19381.2254 ms
+2026-03-15 22:54:32.642 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.5709 ms
+2026-03-15 22:54:32.646 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.9669 ms
+2026-03-15 22:54:41.058 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 8340.4575 ms
+2026-03-15 22:54:46.691 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.0863 ms
+2026-03-15 22:54:46.862 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 168.8138 ms
+2026-03-15 22:55:09.252 +05:30 [INF] HTTP POST /api/auth/register responded 307 in 0.1010 ms
+2026-03-15 22:55:09.264 +05:30 [INF] HTTP POST /api/auth/register responded 400 in 9.3692 ms
+2026-03-15 22:55:20.782 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.0599 ms
+2026-03-15 22:55:20.947 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 163.6233 ms
+2026-03-15 22:55:27.206 +05:30 [INF] HTTP GET /api/movies/1 responded 307 in 0.0347 ms
+2026-03-15 22:55:27.231 +05:30 [INF] HTTP GET /api/movies/1 responded 200 in 24.0824 ms
+2026-03-15 22:55:27.234 +05:30 [INF] HTTP GET /api/movies/1/related responded 307 in 0.0423 ms
+2026-03-15 22:55:27.255 +05:30 [INF] HTTP GET /api/movies/1/related responded 200 in 19.3197 ms
+2026-03-15 22:55:27.341 +05:30 [INF] HTTP OPTIONS /notificationHub/negotiate responded 204 in 0.1110 ms
+2026-03-15 22:55:27.344 +05:30 [INF] HTTP POST /notificationHub/negotiate responded 200 in 0.3337 ms
+2026-03-15 22:56:01.617 +05:30 [INF] HTTP CONNECT /notificationHub responded 200 in 34236.5782 ms
+2026-03-15 22:56:14.578 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.0426 ms
+2026-03-15 22:56:14.779 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 188.9424 ms
+2026-03-15 22:56:19.863 +05:30 [INF] HTTP POST /api/auth/login responded 307 in 0.0685 ms
+2026-03-15 22:56:19.996 +05:30 [INF] HTTP POST /api/auth/login responded 401 in 131.8732 ms

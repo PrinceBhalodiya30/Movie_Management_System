@@ -1,0 +1,180 @@
+@model MovieMangementFrontend.Models.PagedResponse<MovieMangementFrontend.Models.MovieDto>
+@inject MovieMangementFrontend.Helpers.SessionHelper SessionHelper
+@if (Model == null) { <div class="text-center p-5"><h2 class="text-gold-gradient">ERROR LOADING MOVIES</h2></div> return; }
+@{
+    ViewData["Title"] = "Discover Movies";
+    var role      = SessionHelper.GetUserRole() ?? "";
+    var isAdmin   = role == "Admin";
+    var isManager = role == "Manager";
+    var isCustomer= role == "Customer";
+    var canManage = isAdmin || isManager;
+    var categories = ViewBag.Categories as List<MovieMangementFrontend.Models.CategoryDto> ?? new();
+    
+    var search     = ViewBag.SearchTerm as string ?? "";
+    var catId      = ViewBag.CurrentCategory as int?;
+    var sortBy     = ViewBag.SortBy as string ?? "";
+    var minRating  = ViewBag.MinRating as decimal?;
+    var minPrice   = ViewBag.MinPrice as decimal?;
+    var maxPrice   = ViewBag.MaxPrice as decimal?;
+}
+
+<div class="row g-4 pt-4">
+    <!-- LEFT SIDEBAR: FILTERS -->
+    <div class="col-lg-3 d-none d-lg-block">
+        <div class="glass-sidebar sticky-top" style="top:100px; z-index:10;">
+            <div class="p-4">
+                <h5 style="font-family:'Bebas Neue',sans-serif; letter-spacing:.05em; color:var(--accent-gold); margin-bottom:1.5rem">
+                    <i class="bi bi-sliders me-2"></i>ADVANCED FILTERS
+                </h5>
+
+                <form asp-action="Index" method="get">
+                    <!-- Search -->
+                    <div class="mb-4">
+                        <label class="ag-label">KEYWORD</label>
+                        <div class="position-relative">
+                            <i class="bi bi-search position-absolute" style="left:12px; top:12px; color:var(--text-dim); font-size:.8rem"></i>
+                            <input name="search" value="@search" class="ag-input" placeholder="Search title..." style="padding-left:35px" />
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="mb-4">
+                        <label class="ag-label">GENRE / CATEGORY</label>
+                        <select name="categoryId" class="ag-input">
+                            <option value="">All Genres</option>
+                            @foreach (var c in categories) {
+                                <option value="@c.CategoryId" selected="@(catId == c.CategoryId)">@c.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Min Rating -->
+                    <div class="mb-4">
+                        <label class="ag-label">MINIMUM RATING</label>
+                        <div class="d-flex align-items-center gap-2">
+                             <input type="range" name="minRating" class="form-range custom-range" min="0" max="5" step="0.5" value="@(minRating ?? 0)" oninput="this.nextElementSibling.textContent = this.value + ' ★'">
+                             <span style="font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--accent-gold); min-width:40px">@(minRating ?? 0) ★</span>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="mb-4">
+                        <label class="ag-label">PRICE RANGE (RS.)</label>
+                        <div class="d-flex gap-2">
+                            <input type="number" name="minPrice" value="@minPrice" class="ag-input" placeholder="0" style="font-size:.8rem" />
+                            <span style="color:var(--text-dim); align-self:center">—</span>
+                            <input type="number" name="maxPrice" value="@maxPrice" class="ag-input" placeholder="5000" style="font-size:.8rem" />
+                        </div>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="mb-4">
+                        <label class="ag-label">SORT BY</label>
+                        <select name="sortBy" class="ag-input">
+                            <option value="">Newest First</option>
+                            <option value="price" selected="@(sortBy=="price")">Price (Low to High)</option>
+                            <option value="rating" selected="@(sortBy=="rating")">Highest Rated</option>
+                            <option value="title" selected="@(sortBy=="title")">A-Z</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2 pt-2">
+                        <button type="submit" class="btn-gold flex-grow-1" style="padding:.8rem; border-radius:10px; font-family:'Bebas Neue',sans-serif">APPLY FILTERS</button>
+                        <a asp-action="Index" class="btn-icon-ember" title="Reset Filters"><i class="bi bi-arrow-counterclockwise"></i></a>
+                    </div>
+                </form>
+
+                @if (canManage) {
+                    <hr style="border-color:var(--border-soft); margin:2rem 0">
+                    <a asp-action="Create" class="btn-ice w-100" style="text-decoration:none; padding:.7rem; border-radius:10px; font-size:.9rem">
+                        <i class="bi bi-plus-lg me-2"></i>ADD NEW MOVIE
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT: MOVIE GRID -->
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-baseline mb-4">
+            <h1 class="hero-title text-gold-gradient mb-0" style="font-size:2.5rem">MOVIES</h1>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--text-dim)">
+                SHOWING @Model.Data.Count() OF @Model.TotalCount
+            </span>
+        </div>
+
+        @if (!Model.Data.Any()) {
+            <div class="empty-state">
+                <div class="empty-filmstrip"><i class="bi bi-search"></i></div>
+                <h3 class="text-gold-gradient">NO MATCHES FOUND</h3>
+                <p style="color:var(--text-dim)">We couldn't find any movies matching your filters.</p>
+                <a asp-action="Index" class="btn-gold mt-3" style="text-decoration:none; padding:.8rem 2rem; border-radius:10px">CLEAR ALL FILTERS</a>
+            </div>
+        } else {
+            <div class="stagger" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:24px">
+                @foreach (var m in Model.Data) {
+                    var stars = Math.Max(0, Math.Min(5, (int)Math.Round((double)(m.Rating ?? 0))));
+                    <div class="movie-card reveal tilt-item">
+                        <div class="movie-poster-wrap">
+                            <img src="@m.PosterUrl" alt="@m.Title" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450?text=No+Poster'" />
+                            <div class="poster-overlay">
+                                <a asp-action="Details" asp-route-id="@m.MovieId" class="btn-cine-primary" style="font-size:.8rem; border-radius:8px">DETAILS</a>
+                            </div>
+                            <div class="poster-badge-top">
+                                @if (m.CategoryName != null) { <span class="category-chip">@m.CategoryName</span> }
+                                <button class="wishlist-btn" data-movie-id="@m.MovieId"><i class="bi bi-heart-fill"></i></button>
+                            </div>
+                        </div>
+                        <div class="movie-card-body">
+                            <h5 class="movie-title">@m.Title</h5>
+                            <div class="d-flex align-items-center gap-1 mb-2" style="color:var(--accent-gold); font-size:.8rem">
+                                @for(var i=0; i<stars; i++){ <i class="bi bi-star-fill"></i> }
+                                @for(var i=stars; i<5; i++){ <i class="bi bi-star" style="opacity:0.3"></i> }
+                                <span class="ms-1 text-dim">(@(m.Rating?.ToString("F1") ?? "0.0"))</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="movie-price">Rs.@m.Price.ToString("F0")</span>
+                                <span class="badge @(m.Stock > 0 ? "bg-lime" : "bg-danger")" style="font-size:.6rem; color:var(--bg-void)">@(m.Stock > 0 ? "AVAILABLE" : "SOLD OUT")</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="d-flex flex-column align-items-center mt-5">
+                <div class="cine-pagination">
+                    @if (Model.PageNumber > 1) {
+                         <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber-1)" asp-route-search="@search" asp-route-categoryId="@catId" asp-route-sortBy="@sortBy" class="page-pill"><i class="bi bi-chevron-left"></i></a>
+                    }
+                    @for (int p = 1; p <= Model.TotalPages; p++) {
+                        if (p == 1 || p == Model.TotalPages || (p >= Model.PageNumber - 1 && p <= Model.PageNumber + 1)) {
+                            <a asp-action="Index" asp-route-pageNumber="@p" asp-route-search="@search" asp-route-categoryId="@catId" asp-route-sortBy="@sortBy" class="page-pill @(p == Model.PageNumber ? "active" : "")">@p</a>
+                        } else if (p == 2 || p == Model.TotalPages - 1) {
+                            <span class="page-pill disabled">...</span>
+                        }
+                    }
+                    @if (Model.PageNumber < Model.TotalPages) {
+                         <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber+1)" asp-route-search="@search" asp-route-categoryId="@catId" asp-route-sortBy="@sortBy" class="page-pill"><i class="bi bi-chevron-right"></i></a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+.glass-sidebar {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+}
+.custom-range::-webkit-slider-thumb {
+    background: var(--accent-gold);
+    box-shadow: 0 0 10px rgba(245,200,66,0.3);
+}
+.custom-range::-webkit-slider-runnable-track {
+    background: var(--border-soft);
+}
+</style>

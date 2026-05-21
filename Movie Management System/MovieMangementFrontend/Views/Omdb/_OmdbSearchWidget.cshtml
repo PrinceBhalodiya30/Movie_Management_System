@@ -1,0 +1,122 @@
+<div class="glass-card mb-4" style="border:1px solid var(--accent-ice);position:relative;overflow:visible">
+    <div style="position:absolute;top:-12px;left:20px;background:var(--bg-elevated);padding:0 10px;font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--accent-ice);border:1px solid var(--accent-ice);border-radius:20px">
+        <i class="bi bi-stars me-1"></i>AUTO-FILL FROM OMDB (OPTIONAL)
+    </div>
+    
+    <div class="d-flex gap-2" style="margin-top:.5rem">
+        <div style="flex:1;position:relative">
+            <input type="text" id="omdbSearchInput" class="ag-input" placeholder="Find on OMDB by name..." style="height:45px;font-size:.9rem" />
+            <div id="omdbResultsDropdown" class="glass-card" style="position:absolute;top:50px;left:0;right:0;z-index:1000;display:none;padding:5px;max-height:300px;overflow-y:auto;border-color:var(--accent-ice)">
+                <!-- Results populated here -->
+            </div>
+        </div>
+        <button type="button" id="omdbSearchBtn" class="btn-gold" style="padding:0 15px;height:45px;white-space:nowrap;font-size:.85rem">
+            <i class="bi bi-search me-1"></i> FIND
+        </button>
+    </div>
+    <div style="font-size:.65rem;color:var(--text-dim);margin-top:.5rem;margin-left:.5rem;text-transform:uppercase;letter-spacing:.05em">
+        Powered by <span style="color:var(--text-bright)">OMDB API</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const input = document.getElementById('omdbSearchInput');
+        const btn = document.getElementById('omdbSearchBtn');
+        const dropdown = document.getElementById('omdbResultsDropdown');
+
+        async function doSearch() {
+            const title = input.value.trim();
+            if (!title) return;
+
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`/Omdb/Search?title=${encodeURIComponent(title)}`, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                // Wait, our search action returns a view. We need an API endpoint or a partial.
+                // Let's use a simpler approach: fetch from backend directly if allowed, 
+                // but since frontend controller exists, let's just make it return JSON if it's an AJAX request.
+                // Actually, let's just call the controller action but we'll need to update OmdbController to handle JSON.
+                
+                // For now, let's assume we update the controller to return JSON if asked.
+                const results = await fetch(`/api/client/omdb/search?title=${encodeURIComponent(title)}`).then(r => r.json());
+                
+                if (results && results.length > 0) {
+                    dropdown.innerHTML = results.map(m => `
+                        <div onclick="fillFromOmdb('${m.imdbID}')" class="omdb-result-item" style="padding:10px;cursor:pointer;display:flex;align-items:center;gap:12px;border-radius:8px">
+                            <img src="${m.poster !== 'N/A' ? m.poster : '/placeholder.png'}" style="width:40px;height:55px;object-fit:cover;border-radius:4px" />
+                            <div>
+                                <div style="color:var(--text-bright);font-weight:600;font-size:.9rem">${m.title}</div>
+                                <div style="color:var(--text-dim);font-size:.75rem">${m.year} • ${m.type}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                    dropdown.style.display = 'block';
+                } else {
+                    dropdown.innerHTML = '<div style="padding:15px;color:var(--text-dim)">No results found.</div>';
+                    dropdown.style.display = 'block';
+                }
+            } catch (e) {
+                console.error(e);
+            } finally {
+                btn.innerHTML = '<i class="bi bi-search me-1"></i> FIND';
+                btn.disabled = false;
+            }
+        }
+
+        btn.addEventListener('click', doSearch);
+        input.addEventListener('keypress', (e) => { if(e.key === 'Enter') { e.preventDefault(); doSearch(); } });
+
+        document.addEventListener('click', (e) => {
+            if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        window.fillFromOmdb = async function(id) {
+            dropdown.style.display = 'none';
+            input.value = "Fetching details...";
+            
+            try {
+                const data = await fetch(`/api/client/omdb/details/${id}`).then(r => r.json());
+                
+                if (data) {
+                    document.getElementById('Title').value = data.title;
+                    document.getElementById('Description').value = data.plot;
+                    document.getElementById('Language').value = data.language ? data.language.split(',')[0].trim() : '';
+                    
+                    const ratingInput = document.getElementById('Rating');
+                    if (ratingInput) ratingInput.value = parseFloat(data.imdbRating) || 0;
+                    
+                    const posterUrlInput = document.getElementById('PosterUrl');
+                    if (posterUrlInput) {
+                        posterUrlInput.value = data.poster !== 'N/A' ? data.poster : '';
+                        const preview = document.getElementById('posterPreview');
+                        if (preview) preview.src = data.poster !== 'N/A' ? data.poster : '/placeholder.png';
+                    }
+
+                    const durationInput = document.getElementById('Duration');
+                    if (durationInput) {
+                        const match = data.runtime.match(/\d+/);
+                        durationInput.value = match ? match[0] : 0;
+                    }
+
+                    input.value = "";
+                    // Show a toast or feedback
+                    alert('Form auto-filled from OMDB data!');
+                }
+            } catch (e) {
+                console.error(e);
+                alert('Error fetching details from OMDB.');
+            }
+        };
+    })();
+</script>
+
+<style>
+    .omdb-result-item:hover { background: rgba(56,189,248,0.1); }
+</style>

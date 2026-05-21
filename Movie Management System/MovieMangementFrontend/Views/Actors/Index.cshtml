@@ -1,0 +1,111 @@
+@model MovieMangementFrontend.Models.PagedResponse<MovieMangementFrontend.Models.ActorDto>
+@using MovieMangementFrontend.Helpers
+@inject SessionHelper SessionHelper
+@{
+    ViewData["Title"] = "Actors";
+    var actorList = Model?.Data ?? new List<MovieMangementFrontend.Models.ActorDto>();
+    var userRole = SessionHelper.GetUserRole();
+    var canManage = userRole == "Admin" || userRole == "Manager";
+}
+
+@if (Model == null) 
+{ 
+    <div class="text-center p-5"><h2 class="text-gold-gradient">ERROR: DATA UNAVAILABLE</h2></div> 
+    return; 
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+    <div>
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.04em" class="text-gold-gradient">ACTORS</h1>
+        <p style="color:var(--text-dim);font-size:.88rem">Manage cast members</p>
+    </div>
+    @if (canManage)
+    {
+        <button onclick="CineDrawer.open('ADD ACTOR', drawerFormHtml())" class="btn-gold" style="display:flex;align-items:center;gap:8px;padding:.6rem 1.3rem;border-radius:12px;cursor:pointer;border:none;font-size:.9rem">
+            <i class="bi bi-person-plus-fill"></i>New Actor
+        </button>
+    }
+</div>
+
+<div class="glass-card p-0 reveal" style="overflow:hidden">
+    <table class="glass-table">
+        <thead>
+            <tr>
+                <th style="width:60px">ID</th>
+                <th>ACTOR</th>
+                <th>BIOGRAPHY</th>
+                <th style="width:120px;text-align:right">ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody class="stagger">
+            @if (actorList != null && actorList.Any())
+            {
+                @foreach (var a in actorList)
+                {
+                    if (a == null) continue;
+                    <tr>
+                        <td><span style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text-dim)">#@a.ActorId</span></td>
+                        <td>
+                            <a asp-controller="Actors" asp-action="Details" asp-route-id="@a.ActorId" style="text-decoration:none">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="actor-avatar">@(!string.IsNullOrEmpty(a.Name) ? a.Name[0].ToString().ToUpper() : "?")</div>
+                                    <span style="font-weight:600;color:var(--text-bright)">@(a.Name ?? "Unknown Actor")</span>
+                                </div>
+                            </a>
+                        </td>
+                        <td style="color:var(--text-dim);font-size:.85rem;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                            @(a.Bio != null && a.Bio.Length > 80 ? a.Bio[..80] + "..." : a.Bio ?? "—")
+                        </td>
+                        <td>
+                            @if (canManage)
+                            {
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <button onclick="openEditActor(@a.ActorId,'@Html.Raw((a.Name??"").Replace("'","\\\'"))','@Html.Raw((a.Bio??"").Replace("'","\\\'").Replace("\n"," "))')"
+                                            style="background:rgba(56,189,248,.1);border:1px solid var(--accent-ice);color:var(--accent-ice);border-radius:8px;padding:.3rem .6rem;cursor:pointer;font-size:.82rem;transition:all .3s"
+                                            onmouseover="this.style.background='rgba(56,189,248,.2)'" onmouseout="this.style.background='rgba(56,189,248,.1)'">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button onclick="CineModal.open('@Url.Action("Delete","Actors",new{id=a.ActorId})','Delete actor \"@Html.Raw((a.Name??"").Replace("'","\\\'"))\"? This cannot be undone.')"
+                                            style="background:rgba(255,92,58,.1);border:1px solid var(--accent-ember);color:var(--accent-ember);border-radius:8px;padding:.3rem .6rem;cursor:pointer;font-size:.82rem;transition:all .3s"
+                                            onmouseover="this.style.background='rgba(255,92,58,.2)'" onmouseout="this.style.background='rgba(255,92,58,.1)'">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </div>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="5" style="text-align:center;padding:3rem;color:var(--text-dim)">No actors found.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+<script>
+function drawerFormHtml(id, name, bio) {
+    return `
+    <form action="${id ? '/Actors/Edit/' + id : '/Actors/Create'}" method="post" style="margin-top:1rem">
+        <input type="hidden" name="__RequestVerificationToken" value="${document.querySelector('[name=__RequestVerificationToken]')?.value ?? ''}" />
+        <div class="ag-field">
+            <label style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);display:block;margin-bottom:.35rem"><i class="bi bi-person me-1"></i>NAME</label>
+            <input name="Name" value="${name || ''}" class="ag-input" placeholder="Actor name" required />
+        </div>
+        <div class="ag-field">
+            <label style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);display:block;margin-bottom:.35rem"><i class="bi bi-card-text me-1"></i>BIO</label>
+            <textarea name="Bio" class="ag-input" rows="5" placeholder="Brief bio...">${bio || ''}</textarea>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;padding:.8rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;border-radius:12px;margin-top:.5rem">
+            ${id ? 'SAVE CHANGES' : 'ADD ACTOR'}
+        </button>
+    </form>`;
+}
+function openEditActor(id, name, bio) {
+    CineDrawer.open('EDIT ACTOR', drawerFormHtml(id, name, bio));
+}
+</script>
+@Html.AntiForgeryToken()
+}

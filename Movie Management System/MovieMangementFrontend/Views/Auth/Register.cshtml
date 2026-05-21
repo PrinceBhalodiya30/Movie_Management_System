@@ -1,0 +1,110 @@
+@model MovieMangementFrontend.Models.RegisterDto
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-wrapper">
+    <!-- LEFT PANEL -->
+    <div class="auth-left d-none d-md-flex">
+        <div class="orb orb-gold" style="width:350px;height:350px;bottom:-80px;left:-80px;opacity:.6"></div>
+        <div class="orb orb-ember" style="width:280px;height:280px;top:0;right:-60px;opacity:.5"></div>
+
+        <div class="auth-deco-card float-anim" style="top:20%;left:15%;transform:rotate(-8deg);animation-delay:0s;opacity:.7"></div>
+        <div class="auth-deco-card float-anim" style="top:40%;left:45%;transform:rotate(10deg);animation-delay:-3s;opacity:.5;width:125px;height:175px"></div>
+        <div class="auth-deco-card float-anim" style="top:60%;left:22%;transform:rotate(-5deg);animation-delay:-5s;opacity:.6;width:115px;height:160px"></div>
+
+        <div style="position:relative;z-index:2;text-align:center">
+            <h1 style="font-family:'Bebas Neue',sans-serif;font-size:5rem;letter-spacing:.06em;line-height:1" class="text-gold-gradient">JOIN<br>CINEMANAGE</h1>
+            <p style="color:var(--text-dim);font-size:1rem;margin-top:.5rem">Your cinematic journey begins here.</p>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="auth-right">
+        <div class="auth-form-box">
+            <div style="margin-bottom:2rem">
+                <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem">
+                    <i class="bi bi-film me-1"></i>CINEMANAGE
+                </p>
+                <h2 class="auth-heading">CREATE<br>ACCOUNT</h2>
+                <p class="auth-tagline">Register to start booking movies.</p>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div style="background:rgba(255,92,58,.1);border:1px solid rgba(255,92,58,.3);border-radius:10px;padding:.85rem 1rem;margin-bottom:1.25rem;animation:revealUp .3s ease">
+                    <i class="bi bi-exclamation-circle me-2" style="color:var(--accent-ember)"></i>
+                    <span style="color:var(--accent-ember);font-size:.88rem">@Html.ValidationSummary(true)</span>
+                </div>
+            }
+
+            <form asp-action="Register" method="post" id="registerForm">
+                @Html.AntiForgeryToken()
+
+                <!-- Full Name -->
+                <div class="ag-field">
+                    <label asp-for="FullName"><i class="bi bi-person me-1"></i>FULL NAME</label>
+                    <input asp-for="FullName" class="ag-input" placeholder="John Doe" autocomplete="name" />
+                    <div class="field-error">@Html.ValidationMessageFor(m => m.FullName)</div>
+                </div>
+
+                <!-- Email -->
+                <div class="ag-field">
+                    <label asp-for="Email"><i class="bi bi-envelope me-1"></i>EMAIL</label>
+                    <input asp-for="Email" type="email" class="ag-input" placeholder="you@example.com" autocomplete="email" />
+                    <div class="field-error">@Html.ValidationMessageFor(m => m.Email)</div>
+                </div>
+
+                <!-- Password -->
+                <div class="ag-field">
+                    <label asp-for="Password"><i class="bi bi-lock me-1"></i>PASSWORD</label>
+                    <div class="pw-wrapper">
+                        <input asp-for="Password" id="regPassword" type="password" class="ag-input"
+                               placeholder="••••••••" autocomplete="new-password" style="padding-right:2.8rem" />
+                        <button type="button" class="pw-toggle" onclick="togglePassword(this)">
+                            <i class="bi bi-eye-slash"></i>
+                        </button>
+                    </div>
+                    <!-- Strength bar -->
+                    <div class="pw-strength-bar" id="strengthBar"></div>
+                    <div class="field-error">@Html.ValidationMessageFor(m => m.Password)</div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="ag-field">
+                    <label><i class="bi bi-shield-lock me-1"></i>CONFIRM PASSWORD</label>
+                    <div class="pw-wrapper" style="position:relative">
+                        <input id="confirmPassword" name="ConfirmPassword" type="password" class="ag-input"
+                               placeholder="••••••••" autocomplete="new-password" style="padding-right:4rem" />
+                        <button type="button" class="pw-toggle" onclick="togglePassword(this)">
+                            <i class="bi bi-eye-slash"></i>
+                        </button>
+                        <i id="confirmIcon" style="position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-gold w-100 mt-2"
+                        style="padding:.85rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;font-size:1.1rem;border-radius:12px">
+                    CREATE ACCOUNT
+                </button>
+            </form>
+
+            <p style="text-align:center;margin-top:1.5rem;color:var(--text-dim);font-size:.88rem">
+                Already have an account?
+                <a asp-controller="Auth" asp-action="Login" style="color:var(--accent-gold);font-weight:600;text-decoration:none">
+                    Sign in →
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        initPasswordStrength('regPassword', 'strengthBar');
+        initConfirmPassword('regPassword', 'confirmPassword', 'confirmIcon');
+    });
+</script>
+}

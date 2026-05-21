@@ -1,0 +1,239 @@
+@{
+    ViewData["Title"] = "Book Movie";
+    var movie    = ViewBag.Movie    as MovieMangementFrontend.Models.MovieDto;
+    var showtimes = ViewBag.Showtimes as List<MovieMangementFrontend.Models.ShowtimeDto> ?? new();
+    var movieId  = movie?.MovieId ?? 0;
+    var price    = movie?.Price ?? 0;
+    var inStock  = (movie?.Stock ?? 0) > 0;
+}
+@inject MovieMangementFrontend.Helpers.SessionHelper SessionHelper
+
+@if (movie == null) {
+    <div class="empty-state"><h3>MOVIE NOT FOUND</h3><a asp-controller="Movies" asp-action="Index" class="btn-gold mt-3" style="text-decoration:none;padding:.7rem 1.8rem;border-radius:12px">Browse Movies</a></div>
+    return;
+}
+
+<!-- Success Overlay -->
+<div id="booking-success-overlay">
+    <div style="text-align:center;max-width:440px;padding:2rem">
+        <svg class="success-svg" width="100" height="100" viewBox="0 0 100 100" style="margin-bottom:1.5rem">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-lime)" stroke-width="4" />
+            <path d="M30 50 L44 64 L70 36" fill="none" stroke="var(--accent-lime)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--accent-lime);letter-spacing:.06em">BOOKING CONFIRMED</h2>
+        <p style="color:var(--text-dim);margin:.5rem 0 1.5rem">Your booking has been placed successfully!</p>
+        <div class="glass-card p-3 mb-2 text-start">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-dim);margin-bottom:.4rem">MOVIE</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--accent-gold)">@movie.Title</div>
+        </div>
+        <a asp-controller="Bookings" asp-action="MyBookings" class="btn-gold d-block" style="text-decoration:none;padding:.85rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;border-radius:12px;margin-top:1rem">
+            VIEW MY BOOKINGS
+        </a>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a asp-controller="Movies" asp-action="Details" asp-route-id="@movieId"
+       style="color:var(--text-dim);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:6px"
+       onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-dim)'">
+        <i class="bi bi-chevron-left"></i>Back to Details
+    </a>
+</div>
+
+<div class="row g-4 align-items-start">
+    <!-- LEFT: Movie Summary -->
+    <div class="col-md-5">
+        <div class="glass-card p-4">
+            <p style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:1rem">
+                <i class="bi bi-film me-1"></i>YOU ARE BOOKING
+            </p>
+            @if (!string.IsNullOrEmpty(movie.PosterUrl))
+            {
+                <img src="@movie.PosterUrl" alt="@movie.Title" class="float-anim"
+                     style="width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;margin-bottom:1rem"
+                     onerror="this.style.display='none'" />
+            }
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;color:var(--text-bright)">@movie.Title</h3>
+            @if (movie.CategoryName != null)
+            {
+                <span class="category-chip" style="position:static;display:inline-block;margin-bottom:.75rem">@movie.CategoryName</span>
+            }
+            <div class="d-flex justify-content-between" style="font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--text-dim)">
+                @if (movie.Language != null) { <span><i class="bi bi-translate me-1"></i>@movie.Language</span> }
+                @if (movie.Duration.HasValue) { <span><i class="bi bi-clock me-1"></i>@movie.Duration min</span> }
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Booking Form -->
+    <div class="col-md-7">
+        <div class="glass-card p-4">
+            <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;margin-bottom:1.5rem">
+                BOOKING DETAILS
+                <span style="font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:400;color:var(--accent-gold);display:block;margin-top:.25rem">
+                    Rs.@price.ToString("F2") per unit
+                </span>
+            </h2>
+
+            @if (inStock)
+            {
+                <!-- Showtime Selector -->
+                <div style="margin-bottom:2rem">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);display:block;margin-bottom:1rem">
+                        SELECT SHOWTIME
+                    </label>
+                    <div class="showtime-picker">
+                        @foreach (var s in showtimes)
+                        {
+                            <div class="showtime-pill" data-id="@s.ShowtimeId" onclick="selectShowtime(this)">
+                                <div class="time">@s.StartTime.ToString("hh:mm tt")</div>
+                                <div class="date">@s.StartTime.ToString("MMM dd")</div>
+                                <div class="theater">@s.TheaterName</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Seat Selection (Hidden until showtime selected) -->
+                <div id="seatSection" style="display:none;margin-bottom:2rem" class="reveal">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);display:block;margin-bottom:1.5rem;text-align:center">
+                        <i class="bi bi-grid-3x3-gap me-1"></i>SELECT YOUR SEATS
+                    </label>
+                    <div class="theater-screen-wrapper">
+                        <div class="theater-screen">SCREEN</div>
+                        <div class="screen-glow"></div>
+                    </div>
+                    <div class="seat-grid-container">
+                        <div class="seat-grid" id="seatGrid">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                    <div class="seat-legend mt-4 d-flex gap-4 justify-content-center">
+                        <div class="d-flex align-items-center gap-2"><span class="seat available"></span> Available</div>
+                        <div class="d-flex align-items-center gap-2"><span class="seat selected"></span> Selected</div>
+                        <div class="d-flex align-items-center gap-2"><span class="seat taken"></span> Taken</div>
+                    </div>
+                </div>
+
+                <!-- Promo Code -->
+                <div style="margin-bottom:2rem">
+                    <label style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);display:block;margin-bottom:1rem">
+                        PROMO CODE (OPTIONAL)
+                    </label>
+                    <div class="d-flex gap-2">
+                        <input type="text" id="promoInput" class="ag-input" placeholder="Enter code..." style="padding:.6rem" />
+                        <button type="button" class="btn-outline-gold" style="padding:.6rem 1rem;font-size:.8rem">APPLY</button>
+                    </div>
+                </div>
+
+                <!-- Price Calculation -->
+                <div class="glass-card p-3 mb-4" style="background:var(--bg-elevated)">
+                    <div class="price-calc" id="priceCalc">
+                        0 × Rs.@price.ToString("F2") = <span class="price-total" id="priceTotal">Rs.0.00</span>
+                    </div>
+                </div>
+
+                <!-- Confirm Booking Form -->
+                <form asp-controller="Bookings" asp-action="Create" method="post" id="bookingForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Items[0].MovieId" value="@movieId" />
+                    <input type="hidden" name="Items[0].Quantity" id="hidden-qty" value="0" />
+                    <input type="hidden" name="Items[0].ShowtimeId" id="hidden-showtime" value="" />
+                    <input type="hidden" name="Items[0].SeatNumber" id="hidden-seats" value="" />
+
+                    <button type="submit" class="btn-gold btn-confirm-booking w-100"
+                            style="padding:1rem;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.08em;border-radius:14px" data-no-loader="true"
+                            id="confirmBtn" disabled>
+                        <i class="bi bi-ticket-perforated me-2"></i>CONFIRM BOOKING
+                    </button>
+                </form>
+            }
+            else
+            {
+                <div style="text-align:center;padding:2rem 0">
+                    <i class="bi bi-x-circle" style="font-size:3rem;color:var(--accent-ember);margin-bottom:1rem;display:block"></i>
+                    <h4 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent-ember)">SOLD OUT</h4>
+                    <p style="color:var(--text-dim)">This movie is currently unavailable.</p>
+                    <a asp-controller="Movies" asp-action="Index" class="btn-outline-gold mt-2" style="text-decoration:none;padding:.7rem 1.8rem;border-radius:12px">Browse More Movies</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+let selectedSeats = [];
+let currentShowtimeId = null;
+
+async function selectShowtime(el) {
+    document.querySelectorAll('.showtime-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    currentShowtimeId = el.dataset.id;
+    document.getElementById('hidden-showtime').value = currentShowtimeId;
+    
+    // Reset seats
+    selectedSeats = [];
+    updateCalc();
+
+    // Fetch seats
+    const resp = await fetch(`/Bookings/GetSeats?showtimeId=${currentShowtimeId}`);
+    const seats = await resp.json();
+    
+    const grid = document.getElementById('seatGrid');
+    grid.innerHTML = '';
+    document.getElementById('seatSection').style.display = 'block';
+
+    seats.forEach(s => {
+        const div = document.createElement('div');
+        div.className = `seat ${s.isAvailable ? 'available' : 'taken'}`;
+        div.textContent = s.seatNumber;
+        div.dataset.num = s.seatNumber;
+        if (s.isAvailable) {
+            div.onclick = () => toggleSeat(div);
+        }
+        grid.appendChild(div);
+    });
+}
+
+function toggleSeat(el) {
+    const num = el.dataset.num;
+    if (el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        selectedSeats = selectedSeats.filter(s => s !== num);
+    } else {
+        el.classList.add('selected');
+        selectedSeats.push(num);
+    }
+    updateCalc();
+}
+
+function updateCalc() {
+    const qty = selectedSeats.length;
+    const total = (qty * @price).toFixed(2);
+    document.getElementById('priceCalc').innerHTML =
+        `${qty} × Rs.@price.ToString("F2") = <span class="price-total" id="priceTotal">Rs.${total}</span>`;
+    
+    document.getElementById('hidden-qty').value = qty;
+    document.getElementById('hidden-seats').value = selectedSeats.join(',');
+    document.getElementById('confirmBtn').disabled = qty === 0;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Show success overlay on form submit
+    const form = document.getElementById('bookingForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('confirmBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="btn-spinner"></span> Processing...';
+            setTimeout(() => {
+                document.getElementById('booking-success-overlay').classList.add('show');
+                setTimeout(() => form.submit(), 1200);
+            }, 600);
+        });
+    }
+});
+</script>
+}

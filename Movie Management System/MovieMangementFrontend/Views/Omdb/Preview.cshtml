@@ -1,0 +1,154 @@
+@model MovieMangementFrontend.DTOs.Omdb.OmdbMovieDetailDto
+@{
+    ViewData["Title"] = "Preview Movie";
+}
+
+<div class="mb-4 reveal">
+    <a asp-action="Search" class="text-dim" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+        <i class="bi bi-arrow-left"></i> BACK TO SEARCH
+    </a>
+</div>
+
+<div class="d-flex align-items-center gap-3 mb-5 reveal">
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:3.5rem;letter-spacing:.04em" class="text-gold-gradient m-0">MOVIE PREVIEW</h1>
+    <span style="background:rgba(245,200,66,0.15);color:var(--accent-gold);padding:6px 15px;border-radius:30px;font-family:'JetBrains Mono',monospace;font-size:.8rem;border:1px solid var(--border-soft)">FROM OMDB API</span>
+</div>
+
+@if (TempData["AlreadyExists"] != null)
+{
+    <div class="glass-card mb-4 p-3 border-ember" style="background:rgba(255,92,58,0.1)">
+        <p class="mb-0 text-ember" style="display:flex;align-items:center;gap:12px">
+            <i class="bi bi-exclamation-triangle-fill" style="font-size:1.5rem"></i>
+            <span><strong>NOTICE:</strong> This movie appears to already exist in your database. Importing it again might create a duplicate.</span>
+        </p>
+    </div>
+}
+
+<div class="row g-5">
+    <!-- LEFT COLUMN: POSTER & STATS -->
+    <div class="col-lg-4 reveal">
+        <div class="tilt-item mb-4">
+            <div class="glass-card p-0 overflow-hidden" style="border-radius:24px;border:1px solid var(--border-soft)">
+                @if (Model.Poster != "N/A")
+                {
+                    <img src="@Model.Poster" alt="@Model.Title" class="img-fluid w-100 float-anim" style="filter:drop-shadow(0 10px 30px rgba(0,0,0,0.5))" />
+                }
+                else
+                {
+                    <div style="height:550px;background:var(--bg-elevated);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-dim)">
+                        <i class="bi bi-image" style="font-size:5rem"></i>
+                        <p>No Poster Available</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="glass-card mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-dim small">IMDb RATING</span>
+                <span style="color:var(--accent-gold);font-family:'JetBrains Mono',monospace;font-weight:bold;font-size:1.4rem">
+                    <i class="bi bi-star-fill me-1"></i> @Model.imdbRating
+                </span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-dim small">VOTES</span>
+                <span class="text-bright">@Model.imdbVotes</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+                <span class="text-dim small">IMDb ID</span>
+                <span style="font-family:'JetBrains Mono',monospace;color:var(--accent-ice)">@Model.imdbID</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT COLUMN: DETAILS & IMPORT FORM -->
+    <div class="col-lg-8 reveal" style="transition-delay:0.2s">
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:4.5rem;line-height:0.9;margin-bottom:1.5rem" class="text-gold-gradient">@Model.Title</h2>
+        
+        <div class="d-flex flex-wrap gap-4 mb-4" style="font-family:'JetBrains Mono',monospace;font-size:.9rem">
+            <div class="d-flex align-items-center gap-2"><i class="bi bi-calendar3 text-gold"></i> @Model.Year</div>
+            <div class="d-flex align-items-center gap-2"><i class="bi bi-clock text-gold"></i> @Model.Runtime</div>
+            <div class="d-flex align-items-center gap-2"><i class="bi bi-shield-check text-gold"></i> @Model.Rated</div>
+            <div class="d-flex align-items-center gap-2"><i class="bi bi-translate text-gold"></i> @Model.Language</div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            @if (!string.IsNullOrEmpty(Model.Genre))
+            {
+                @foreach (var g in Model.Genre.Split(','))
+                {
+                    <span class="badge rounded-pill" style="background:var(--bg-elevated);border:1px solid var(--border-soft);color:var(--text-bright);padding:8px 16px;font-weight:500;font-size:.85rem">@g.Trim()</span>
+                }
+            }
+        </div>
+
+        <div class="glass-card mb-5 p-4" style="border-left:4px solid var(--accent-gold)">
+            <p style="font-size:1.1rem;line-height:1.8;color:rgba(240,244,255,0.8)">@Model.Plot</p>
+            <hr style="border-color:var(--border-soft);margin:1.5rem 0" />
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="text-dim small d-block mb-1">DIRECTOR</label>
+                    <span class="text-bright font-weight-bold">@Model.Director</span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="text-dim small d-block mb-1">COUNTRY</label>
+                    <span class="text-bright">@Model.Country</span>
+                </div>
+                <div class="col-12">
+                    <label class="text-dim small d-block mb-1">CAST</label>
+                    <span class="text-bright">@Model.Actors</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMPORT FORM -->
+        <div class="glass-card p-4" style="background:linear-gradient(135deg, rgba(20,25,45,0.9), rgba(12,16,32,0.7));border:1px solid var(--accent-gold)">
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--accent-gold)" class="mb-4">SET PRICE & STOCK TO IMPORT</h3>
+            
+            <form asp-action="Import" method="post" id="importForm">
+                <input type="hidden" name="imdbId" value="@Model.imdbID" />
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="ag-field">
+                            <label style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.5rem">TICKET PRICE ($)</label>
+                            <input name="price" type="number" step="0.01" class="ag-input" placeholder="0.00" required />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="ag-field">
+                            <label style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:.5rem">INITIAL STOCK</label>
+                            <input name="stock" type="number" class="ag-input" placeholder="100" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 mb-4 p-3 rounded" style="background:rgba(56,189,248,0.05);border:1px solid rgba(56,189,248,0.2)">
+                    <p class="mb-0 small text-dim" style="display:flex;align-items:center;gap:10px">
+                        <i class="bi bi-info-circle text-ice"></i>
+                        <span>Genre will be auto-matched to categories. Cast members will be auto-added to the database if not found.</span>
+                    </p>
+                </div>
+
+                <button type="submit" class="btn-gold w-100" style="height:60px;font-size:1.2rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.05em" id="importBtn">
+                    <span class="btn-text"><i class="bi bi-cloud-download me-2"></i>IMPORT THIS MOVIE TO SYSTEM</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('importForm').addEventListener('submit', function() {
+            const btn = document.getElementById('importBtn');
+            btn.classList.add('disabled');
+            btn.querySelector('.btn-text').innerHTML = '<i class="bi bi-gear-fill spin me-2"></i> IMPORTING TO DATABASE...';
+            btn.querySelector('.spinner-border').classList.remove('d-none');
+        });
+    </script>
+    <style>
+        .spin { animation: ag-spin 2s linear infinite; }
+        @@keyframes ag-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+}

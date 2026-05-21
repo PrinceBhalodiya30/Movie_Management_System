@@ -1,0 +1,11 @@
+2026-05-20 11:22:48.860 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-20 11:22:48.964 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-20 11:22:48.968 +05:30 [INF] Hosting environment: Development
+2026-05-20 11:22:48.969 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-20 11:32:49.906 +05:30 [INF] Now listening on: http://localhost:5010
+2026-05-20 11:32:49.932 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-20 11:32:49.933 +05:30 [INF] Hosting environment: Development
+2026-05-20 11:32:49.933 +05:30 [INF] Content root path: D:\Adv.Net\Resume Projects\Movie Management System\MovieManagementBackend
+2026-05-20 11:34:48.779 +05:30 [WRN] Failed to determine the https port for redirect.
+2026-05-20 11:34:51.964 +05:30 [INF] HTTP POST /api/Auth/login responded 401 in 3186.1429 ms
+2026-05-20 11:40:29.809 +05:30 [INF] HTTP GET / responded 404 in 2.2858 ms

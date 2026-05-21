@@ -1,0 +1,132 @@
+@model MovieMangementFrontend.Models.MovieUpdateDto
+@{
+    ViewData["Title"] = "Edit Movie";
+    var categories = ViewBag.Categories as List<MovieMangementFrontend.Models.CategoryDto> ?? new();
+    var movieId    = ViewContext.RouteData.Values["id"];
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:.04em" class="text-gold-gradient">EDIT MOVIE</h1>
+        <p style="color:var(--text-dim);font-size:.88rem">Update the movie details below.</p>
+    </div>
+    <a asp-controller="Movies" asp-action="Details" asp-route-id="@movieId" class="btn-outline-gold"
+       style="text-decoration:none;padding:.55rem 1.2rem;border-radius:10px;font-size:.88rem">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+</div>
+
+<form asp-action="Edit" asp-route-id="@movieId" method="post">
+    @Html.AntiForgeryToken()
+    <div class="row g-4">
+        <!-- LEFT: Fields -->
+        <div class="col-lg-7">
+            <div class="glass-card p-4">
+                <div class="row g-3">
+                    <div class="col-12 ag-field">
+                        <label asp-for="Title"><i class="bi bi-film me-1"></i>TITLE</label>
+                        <input asp-for="Title" id="editTitle" class="ag-input" />
+                        <div class="field-error">@Html.ValidationMessageFor(m => m.Title)</div>
+                    </div>
+                    <div class="col-12 ag-field">
+                        <label asp-for="Description"><i class="bi bi-card-text me-1"></i>DESCRIPTION</label>
+                        <textarea asp-for="Description" class="ag-input" rows="4" data-maxlength="1000" style="resize:vertical"></textarea>
+                    </div>
+                    <div class="col-md-6 ag-field">
+                        <label asp-for="ReleaseDate"><i class="bi bi-calendar me-1"></i>RELEASE DATE</label>
+                        <input asp-for="ReleaseDate" type="date" class="ag-input" style="color-scheme:dark" />
+                    </div>
+                    <div class="col-md-6 ag-field">
+                        <label asp-for="Duration"><i class="bi bi-clock me-1"></i>DURATION (MIN)</label>
+                        <input asp-for="Duration" type="number" class="ag-input" min="1" />
+                    </div>
+                    <div class="col-md-6 ag-field">
+                        <label asp-for="Language"><i class="bi bi-translate me-1"></i>LANGUAGE</label>
+                        <input asp-for="Language" class="ag-input" />
+                    </div>
+                    <div class="col-md-6 ag-field">
+                        <label asp-for="CategoryId"><i class="bi bi-tag me-1"></i>CATEGORY</label>
+                        <select asp-for="CategoryId" class="ag-input" id="editCategory">
+                            @foreach (var c in categories) {
+                                <option value="@c.CategoryId">@c.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 ag-field">
+                        <label asp-for="Price"><i class="bi bi-currency-rupee me-1"></i>PRICE (RS.)</label>
+                        <input asp-for="Price" type="number" step="0.01" class="ag-input" id="editPrice" />
+                        <div class="field-error">@Html.ValidationMessageFor(m => m.Price)</div>
+                    </div>
+                    <div class="col-md-6 ag-field">
+                        <label asp-for="Stock"><i class="bi bi-boxes me-1"></i>STOCK QTY</label>
+                        <input asp-for="Stock" type="number" class="ag-input" min="0" />
+                    </div>
+                    <div class="col-12 ag-field">
+                        <label asp-for="PosterUrl"><i class="bi bi-image me-1"></i>POSTER URL</label>
+                        <input asp-for="PosterUrl" id="editPosterUrl" class="ag-input" />
+                    </div>
+                    <div class="col-12 ag-field">
+                        <label asp-for="TrailerUrl"><i class="bi bi-youtube me-1"></i>YOUTUBE TRAILER URL</label>
+                        <input asp-for="TrailerUrl" class="ag-input" placeholder="https://www.youtube.com/watch?v=..." />
+                        <p style="color:var(--text-dim);font-size:.7rem;margin-top:.4rem">Paste full YouTube URL or YouTube embed URL</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <button type="submit" class="btn-gold" style="padding:.8rem 2.5rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.08em;border-radius:12px">
+                        <i class="bi bi-floppy me-2"></i>SAVE CHANGES
+                    </button>
+                    <button type="button"
+                            onclick="CineModal.open('@Url.Action("DeleteConfirmed","Movies",new{id=movieId})','Delete this movie? This cannot be undone.')"
+                            class="btn-danger-ember" style="padding:.8rem 1.5rem;border-radius:12px;cursor:pointer">
+                        <i class="bi bi-trash3 me-1"></i>Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Live Preview -->
+        <div class="col-lg-5">
+            <div style="position:sticky;top:90px">
+                <p style="font-family:'JetBrains Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:1rem">
+                    <i class="bi bi-eye me-1"></i>LIVE PREVIEW
+                </p>
+                <div class="movie-card" style="max-width:280px;margin:0 auto">
+                    <div class="movie-poster-wrap">
+                        <div id="editPosterPlaceholder" style="width:100%;height:100%;display:@(string.IsNullOrEmpty(Model.PosterUrl)?"flex":"none");align-items:center;justify-content:center;background:var(--bg-elevated)">
+                            <i class="bi bi-image" style="font-size:3rem;color:var(--border-soft)"></i>
+                        </div>
+                        <img id="editPosterImg" src="@Model.PosterUrl" alt=""
+                             style="display:@(string.IsNullOrEmpty(Model.PosterUrl)?"none":"block");width:100%;height:100%;object-fit:cover" />
+                    </div>
+                    <div class="movie-card-body">
+                        <h3 class="movie-title" id="editTitleDisplay">@Model.Title</h3>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="movie-price" id="editPriceDisplay">Rs.@Model.Price.ToString("F2")</span>
+                            <span class="category-chip" id="editCategoryDisplay" style="position:static">
+                                @categories.FirstOrDefault(c => c.CategoryId == Model.CategoryId)?.Name
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    initPosterPreview('editPosterUrl','editPosterImg','editPosterPlaceholder');
+    document.getElementById('editTitle').addEventListener('input', function() {
+        document.getElementById('editTitleDisplay').textContent = this.value || 'Movie Title';
+    });
+    document.getElementById('editPrice').addEventListener('input', function() {
+        document.getElementById('editPriceDisplay').textContent = 'Rs.' + (parseFloat(this.value)||0).toFixed(2);
+    });
+    document.getElementById('editCategory').addEventListener('change', function() {
+        document.getElementById('editCategoryDisplay').textContent = this.options[this.selectedIndex].text;
+    });
+});
+</script>
+}

@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Adv.Net\\Resume Projects\\Movie Management System\\MovieManagementBackend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2F6CE993-A5B8-45D2-B61A-99F5AB7CCB95}|MovieManagementBackend.csproj|d:\\adv.net\\resume projects\\movie management system\\moviemanagementbackend\\moviemanagementbackend.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{2F6CE993-A5B8-45D2-B61A-99F5AB7CCB95}|MovieManagementBackend.csproj|solutionrelative:moviemanagementbackend.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 756,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MovieManagementBackend.http",
+              "DocumentMoniker": "D:\\Adv.Net\\Resume Projects\\Movie Management System\\MovieManagementBackend\\MovieManagementBackend.http",
+              "RelativeDocumentMoniker": "MovieManagementBackend.http",
+              "ToolTip": "D:\\Adv.Net\\Resume Projects\\Movie Management System\\MovieManagementBackend\\MovieManagementBackend.http",
+              "RelativeToolTip": "MovieManagementBackend.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-03-15T17:10:43.591Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

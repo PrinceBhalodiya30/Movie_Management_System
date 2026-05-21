@@ -1,0 +1,87 @@
+@model MovieMangementFrontend.Models.LoginDto
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-wrapper">
+    <!-- LEFT DECORATIVE PANEL -->
+    <div class="auth-left d-none d-md-flex">
+        <!-- Orbs -->
+        <div class="orb orb-gold" style="width:400px;height:400px;top:-100px;left:-100px;opacity:.6"></div>
+        <div class="orb orb-ice"  style="width:300px;height:300px;bottom:0;right:-50px;opacity:.5"></div>
+
+        <!-- Floating deco cards -->
+        <div class="auth-deco-card float-anim"
+             style="top:18%;left:12%;transform:rotate(-12deg);animation-delay:0s;opacity:.7"></div>
+        <div class="auth-deco-card float-anim"
+             style="top:42%;left:42%;transform:rotate(6deg);animation-delay:-2s;opacity:.5;width:130px;height:180px"></div>
+        <div class="auth-deco-card float-anim"
+             style="top:55%;left:20%;transform:rotate(-4deg);animation-delay:-4s;opacity:.6;width:120px;height:165px"></div>
+
+        <!-- Brand overlay -->
+        <div style="position:relative;z-index:2;text-align:center">
+            <h1 style="font-family:'Bebas Neue',sans-serif;font-size:5rem;letter-spacing:.06em;line-height:1" class="text-gold-gradient">CINE<br>MANAGE</h1>
+            <p style="color:var(--text-dim);font-size:1rem;margin-top:.5rem">Lights. Camera. Manage.</p>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="auth-right">
+        <div class="auth-form-box">
+            <div style="margin-bottom:2rem">
+                <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent-gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem">
+                    <i class="bi bi-film me-1"></i>CINEMANAGE
+                </p>
+                <h2 class="auth-heading">WELCOME<br>BACK</h2>
+                <p class="auth-tagline">Sign in to your account to continue.</p>
+            </div>
+
+            <!-- Error messages -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div style="background:rgba(255,92,58,.1);border:1px solid rgba(255,92,58,.3);border-radius:10px;padding:.85rem 1rem;margin-bottom:1.25rem;animation:revealUp .3s ease">
+                    <i class="bi bi-exclamation-circle me-2" style="color:var(--accent-ember)"></i>
+                    <span style="color:var(--accent-ember);font-size:.88rem">
+                        @Html.ValidationSummary(true)
+                    </span>
+                </div>
+            }
+
+            <form asp-action="Login" method="post" id="loginForm">
+                @Html.AntiForgeryToken()
+
+                <!-- Email -->
+                <div class="ag-field">
+                    <label asp-for="Email"><i class="bi bi-envelope me-1"></i>EMAIL</label>
+                    <input asp-for="Email" type="email" class="ag-input" placeholder="you@example.com" autocomplete="email" />
+                    <div class="field-error">@Html.ValidationMessageFor(m => m.Email)</div>
+                </div>
+
+                <!-- Password -->
+                <div class="ag-field">
+                    <label asp-for="Password"><i class="bi bi-lock me-1"></i>PASSWORD</label>
+                    <div class="pw-wrapper">
+                        <input asp-for="Password" type="password" class="ag-input" placeholder="••••••••" autocomplete="current-password" style="padding-right:2.8rem" />
+                        <button type="button" class="pw-toggle" onclick="togglePassword(this)">
+                            <i class="bi bi-eye-slash"></i>
+                        </button>
+                    </div>
+                    <div class="field-error">@Html.ValidationMessageFor(m => m.Password)</div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn-gold w-100 mt-2" style="padding:.85rem;font-size:1rem;font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;font-size:1.1rem;border-radius:12px">
+                    SIGN IN
+                </button>
+            </form>
+
+            <p style="text-align:center;margin-top:1.5rem;color:var(--text-dim);font-size:.88rem">
+                No account?
+                <a asp-controller="Auth" asp-action="Register" style="color:var(--accent-gold);font-weight:600;text-decoration:none">
+                    Create one →
+                </a>
+            </p>
+        </div>
+    </div>
+</div>

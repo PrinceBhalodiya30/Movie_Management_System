@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "887LRhXKsPz2wqUDSYKsF7Aih0fr/8ium3nhf80bjr8=",
+  "Source": "MovieManagementBackend",
+  "BasePath": "_content/MovieManagementBackend",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
